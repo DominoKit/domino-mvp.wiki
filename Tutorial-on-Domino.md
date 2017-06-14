@@ -60,3 +60,13 @@ When Maven completes the tasks a new project will be created, we now have a domi
 ![image10](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/004_domino_app_structure.png)
 
 If you noticed that your project is a multi module maven project that contains two modules a back-end module and a front-end module both modules are described below,
+
+##### Back-end module	
+The final output from any domino application will be provided from the back-end module, which means when you build a domino application you will only be interested in the output found under the **`target`** folder of the back-end module, the back-end module contains all what we need to build our application and produce deploy-able artifacts, like static resources, configuration files, assemblies and dependencies, **but not the source code**  we are not supposed to create classes or packages in the back-end module, because we are building a modular application and our code should be within the domino modules,these modules are added to the back-end module as dependencies. 
+
+##### Front-end module
+Same concept as the back-end module we don't add any source code directly to this module, front-end module contains a single class that acts as a main class for the client side code, this class is a normal GWT entry point with predefined logic that runs the client side application, we add the GWT client side modules to the front-end module as dependencies and when building the application front-end module will be compiled into JavaScript the output will be automatically placed into the **`webroot`** folder of the back-end module.
+
+> For GWT we use `Thomas Broyer` [maven plugin](https://github.com/tbroyer/gwt-maven-plugin)  which automatically detect GWT module within any maven dependency and adds the required tags in the `.gwt.xml` files.
+
+> The idea of separating client side Front-end code and the server side Back-end code, was actually inspired from `Thomas Broyer` [GWT archetype](https://github.com/tbroyer/gwt-maven-archetypes).
