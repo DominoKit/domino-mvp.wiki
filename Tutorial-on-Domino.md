@@ -144,4 +144,21 @@ Below steps will help you to add a new domino module with a simple layout,
 
 ![image20](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/029.png)
 
-Layout module is actually a multi module maven project, below describes the structure of the module :
+The layout module is actually a multi module maven project, below describes the structure of the module :
+
+-  **layout-backend** : this is where the server code goes, open the module you will notice that there is some classes already created for example the `package-info` class this class defines the server module used by **APT** -Annotation Processing Tool- to generate a server module configuration, you will also find the `handlers` package that contains a handler class, this class is for when sending a request from the client to the server you will receive the request in such handler.
+
+layout-backend module is not needed for this sample, can be deleted easily as listed below,
+
+	- Right click on the `layout-backend` module and select **Remove module**.
+	- Right click on the `layout-backend` module and select **Delete**.
+	- Open the `layout` module `pom.xml` file and remove the `layout-backend` module from the modules list.
+
+		 ``` 
+		<modules>
+		     <module>layout-frontend</module>
+		     <module>layout-frontend-ui</module>
+		     <module>layout-shared</module>
+		     <module>layout-backend</module> <!-- remove this line -->
+		</modules> 
+		 ```
