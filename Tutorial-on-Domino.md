@@ -247,3 +247,32 @@ We had created a new module but we didn't add it to our application, in order to
                 <classifier>sources</classifier>
             </dependency> 
 ```
+We are done, now we can test our application and see if the module is working, let's build and run the application again, follow the list below,
+
+ - Open an a  Intellij terminal and and execute `mvn clean install` goal.
+ - When the maven task is completed, Click on the **Run** button.
+ - Open the browser and point it at `http://localhost:8080`
+ 
+Again the browser page will be a blank page which is normal since we had only add an empty module we didn't add any UI, hit **`F12`**  and look at the console the below logs will appear :
+
+> Sun May 21 12:57:15 GMT+300 2017 com.progressoft.brix.domino.gwt.client.Core
+INFO: Initialize domino module...
+Sun May 21 12:57:15 GMT+300 2017 domino.tutorial.layout.client.LayoutClientModule
+INFO: Initializing Layout frontend module ...
+Sun May 21 12:57:15 GMT+300 2017 domino.tutorial.layout.client.LayoutUIClientModule
+INFO: Initializing Layout frontend UI module ...
+Sun May 21 12:57:16 GMT+300 2017 domino.tutorial.AppClientModule
+INFO: Application frontend have been initialized.
+Sun May 21 12:57:16 GMT+300 2017 domino.tutorial.layout.client.presenters.DefaultLayoutPresenter
+INFO: Main context received at presenter Underrepresented
+
+Take a close look at the below lines,
+> Sun May 21 12:57:15 GMT+300 2017 domino.tutorial.layout.client.LayoutClientModule 
+INFO: Initializing Layout frontend module … 
+Sun May 21 12:57:15 GMT+300 2017 domino.tutorial.layout.client.LayoutUIClientModule 
+INFO: Initializing Layout frontend UI module … 
+> Sun May 21 12:57:16 GMT+300 2017 domino.tutorial.layout.client.presenters.DefaultLayoutPresenter 
+INFO: Main context received at presenter DefaultLayoutPresenter
+
+Above lines tells us two things, the layout-frontend and layout-frontend-ui modules were initialized, and once the application completed the initialization a context is received at a presenter.
+
