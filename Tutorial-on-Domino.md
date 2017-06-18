@@ -207,7 +207,7 @@ Notice other compilation errors, this might be because of the exclusion of the t
 	
 We had created a new module but we didn't add it to our application, in order to add it we need to add the `layout-frontend`, `layout-frontend-ui` and `layout-shared` to the `demo-frontend` module dependencies, and since we are dealing with GWT modules we will need to include the source dependencies too.
 
-    - Open the `demo-frontend` pom.xml file and paste the following dependencies into the dependencies section :
+- Open the `demo-frontend` pom.xml file and paste the following dependencies into the dependencies section :
 	
 ```
 		    <!-- layout-frontend -->
