@@ -196,3 +196,53 @@ Notice other compilation errors, this might be because of the exclusion of the t
 * Rebuild the project.    
 * Exclude the target folder.    
 * Include the generated-sources/annotations and test-generated-sources/annotations folders as sources directories.
+
+- **layout-frontend-ui** : this is where all the UI rendering goes in, Views, UIBinders and CSS all goes into this module, the views in this module should implement interfaces defined within the frontend module and in this module we are going to implement our actual layout we will be using GMD.
+- **layout-shared** : this is where the classes that are shared between the frontend modules and backend module are placed, interfaces and data structures are in the shared module, the classes that are in this module should follow the rules of a shared GWT package, the actual role of this module is to decouple the frontend from the backend and what's more important is to decouple the front-end and the back-end of this module from other modules. In our current demonstration this is more than what we need, lets clean it up a bit, follow the points below,
+	- Open the `layout-shared` module and navigate through the source until you find the **request and response** packages as shown below image, 
+	
+	![image23](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/032.png)
+	
+	- Delete both packages.
+	
+We had created a new module but we didn't add it to our application, in order to add it we need to add the `layout-frontend`, `layout-frontend-ui` and `layout-shared` to the `demo-frontend` module dependencies, and since we are dealing with GWT modules we will need to include the source dependencies too.
+- Open the `demo-frontend` pom.xml file and paste the following dependencies into the dependencies section :
+	
+```
+		    <!-- layout-frontend -->
+            <dependency>
+                <groupId>domino.tutorial</groupId>
+                <artifactId>layout-frontend</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </dependency>
+            <dependency>
+                <groupId>domino.tutorial</groupId>
+                <artifactId>layout-frontend</artifactId>
+                <version>1.0-SNAPSHOT</version>
+                <classifier>sources</classifier>
+            </dependency>
+            <!-- layout-frontend-ui -->
+            <dependency>
+                <groupId>domino.tutorial</groupId>
+                <artifactId>layout-frontend-ui</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </dependency>
+            <dependency>
+                <groupId>domino.tutorial</groupId>
+                <artifactId>layout-frontend-ui</artifactId>
+                <version>1.0-SNAPSHOT</version>
+                <classifier>sources</classifier>
+            </dependency>
+            <!-- layout-shared -->
+            <dependency>
+                <groupId>domino.tutorial</groupId>
+                <artifactId>layout-shared</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </dependency>
+            <dependency>
+                <groupId>domino.tutorial</groupId>
+                <artifactId>layout-shared</artifactId>
+                <version>1.0-SNAPSHOT</version>
+                <classifier>sources</classifier>
+            </dependency> 
+```
