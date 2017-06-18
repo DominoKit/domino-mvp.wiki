@@ -169,18 +169,19 @@ layout-backend module is not needed for this sample, can be deleted easily as li
 
 Open the module you will notice a few already created classes, in some cases this might be all what we need but in our current demonstration this is more than what we need, lets clean it up a bit, follow the points below,
 
-    - Open the `layout-frontend` module and navigate through the source until you find the **requests** package as shown below image,
+* Open the `layout-frontend` module and navigate through the source until you find the **requests** package as shown below image,
 	
 	![image21](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/030.png)
 	
-    - We have deleted the backend module which means we don't need to make any requests to the server, right click on the request package and delete it.
-    - Deleting the request package will produce compilation error, navigate to the test source folder and locate the file `LayoutClientModuleTest`, from this test class delete the second test case as shown below image as we don't need it anymore,
+* We have deleted the backend module which means we don't need to send any requests to the server, right click on the request package and delete it.
+* Deleting the request package will produce compilation error, navigate to the test source folder and locate the `LayoutClientModuleTest` class, from this test class delete the second test case as shown below image as we don't need it anymore,
 	
 	![image22](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/031.png)
 	
-    - Also remove the import com.progressoft.domino.sample.layout.client.requests.LayoutServerRequest;
+* Also remove the import com.progressoft.domino.sample.layout.client.requests.LayoutServerRequest;
 
-    - Open the layout-frontend `pom.xml` file and remove the dependency on the layout-backend with the test scope.
+* Open the layout-frontend `pom.xml` file and remove the dependency on the layout-backend with the test scope.
+
 ```
 <!-- remove this -->
  <dependency>
@@ -192,6 +193,6 @@ Open the module you will notice a few already created classes, in some cases thi
 ``` 
 Notice other compilation errors, this might be because of the exclusion of the target folder, generated sources are normally excluded from the source path we need to add them, follow the below points,
            
-       - Rebuild the project.    
-       - Exclude the target folder.    
-       - Include the generated-sources/annotations and test-generated-sources/annotations folders as sources directories.
+* Rebuild the project.    
+* Exclude the target folder.    
+* Include the generated-sources/annotations and test-generated-sources/annotations folders as sources directories.
