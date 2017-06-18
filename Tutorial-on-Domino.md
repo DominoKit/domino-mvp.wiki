@@ -129,3 +129,19 @@ Below steps will help you to add a new domino module with a simple layout,
 - In the Artifact Id set the value to `layout` and click **Next**.
 
 ![image17](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/026.png)
+
+- Click on the green add button ![enter image description here](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/007_add_button.png) and add the below values : 
+
+      - Name : module, Value : Layout **notice the uppercase L**.
+      - Name : subpackage, Value : layout  **notice the lowercase l**.
+      
+![image18](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/027.png)
+![image19](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/028.png)
+
+- Keep on clicking **Next** until you finish the wizard.
+- Wait until the maven task is completed then the new module should be created.
+- Take a look at the project structure after the creation of the new module as shown below image:
+
+![image20](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/029.png)
+
+Layout module is actually a multi module maven project, below describes the structure of the module :
