@@ -122,6 +122,7 @@ Below steps will help you to add a new domino module with a simple layout,
 - We are adding a new archetype as explained above, click on add a archetype.
 *Note: make sure you have picked maven module and the create from archetype checkbox is checked as described above task.*
 - A window will pop up fill it with the following values: 
+
   - GroupId: com.progressoft.brix.domino.archetypes
   - ArtifactId: domino-material-module-archetype
   - Version: 1.0-rc.1
@@ -150,15 +151,48 @@ The layout module is actually a multi module maven project, below describes the 
 
 layout-backend module is not needed for this sample, can be deleted easily as listed below,
 
-	- Right click on the `layout-backend` module and select **Remove module**.
-	- Right click on the `layout-backend` module and select **Delete**.
-	- Open the `layout` module `pom.xml` file and remove the `layout-backend` module from the modules list.
+ - Right click on the `layout-backend` module and select **Remove module**.
+ - Right click on the `layout-backend` module and select **Delete**.
+ - Open the `layout` module `pom.xml` file and remove the `layout-backend` module from the modules list.
 
-		 ``` 
+		
 		<modules>
 		     <module>layout-frontend</module>
 		     <module>layout-frontend-ui</module>
 		     <module>layout-shared</module>
 		     <module>layout-backend</module> <!-- remove this line -->
 		</modules> 
-		 ```
+		 
+- **layout-frontend** : this is where all the client side flow goes in, in this module we use APT to generate a client module configuration, the interaction with other modules, contributions to extension points, sending requests, all client side logic starts from here. Never add any UI rendering code, we don't force you but in this module you should never have buttons, text fields, check boxes etc ... 
+*We encourage that your flow should be independent from any UI presentation.*
+
+Open the module you will notice few already created classes, in some cases this might be all what we need but in our current demonstration this is more than what we need, lets clean it up a bit, follow the points below,
+
+	- Open the `layout-frontend` module and navigate through the source until you find the **requests** package as shown below image,
+	
+	![image21](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/030.png)
+	
+	- We have deleted the backend module we don't need to make any requests to the server, right click on the request package and delete it.
+	- Deleting the request package will produce compilation error, navigate to the test source folder and locate the file `LayoutClientModuleTest`, from this test class delete the second test case as shown below image as we don't need it anymore,
+	
+	![image22](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/031.png)
+	
+    - Also remove the import com.progressoft.domino.sample.layout.client.requests.LayoutServerRequest;
+
+	- Open the layout-frontend `pom.xml` file and remove the dependency on the layout-backend with the test scope.
+```
+<!-- remove this -->
+ <dependency>
+            <groupId>domino.tutorial</groupId>
+            <artifactId>layout-backend</artifactId>
+            <version>1.0-SNAPSHOT</version>
+            <scope>test</scope>
+        </dependency> 
+``` 
+Notice other compilation errors, this might be because of the exclusion of the target folder, generated sources are normally excluded from the source path we need to add them follow the below list,
+
+     - Rebuild the project.    
+     - Exclude the target folder.    
+     - Include the generated-sources/annotations and test-generated-sources/annotations folders as sources directories.
+
+   
