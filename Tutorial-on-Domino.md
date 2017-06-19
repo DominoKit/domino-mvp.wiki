@@ -276,3 +276,46 @@ INFO: Main context received at presenter DefaultLayoutPresenter
 
 Above lines tells us two things, the layout-frontend and layout-frontend-ui modules were initialized, and once the application completed the initialization a context is received at a presenter.
 
+#### A blank page?
+When running an empty domino application and the result would be a blank page, it doesn't mean that the application is completely empty, any domino application starts with one and only one extension point, which is the **Main Extension Point** and this extension point provides a context, this context is surprisingly empty, it does nothing , it's just an empty interface but an important one, you start building your application by adding modules that contributes to this extension point and these modules might also provide additional extension points allowing modules to make more contributions, receiving the main context when contributing to the main extension point also means that all other modules in the application have already been initialized and configured.
+
+#### Extension point and Extension point context?
+The extension point is nothing but a simple interface and it's only job is to provide a context to the contributors, it is simply a type that represent a point at the application that can be extended. The important part is the extension point context, both the extension point and the extension point context interfaces lives inside the ***-shared module** in our case **layout-shared**, the implementation of these interfaces goes into the  ***-frontend module** in our case **layout-frontend** and it's the frontend module responsibility to deliver the context implementation to the contributing modules within an API in the right time, this API is specifically made for this action , will see these details later on in this tutorial.
+
+#### Contribution?
+Contribution is the process of obtaining an extension point context, as simple as it seems, when a module wants to obtain a context of an extension point it will only register it self as a contributor then it will get a context instance, let's see how we obtained the MainContext of the MainExtensionPoint in our layout-frontend module,
+
+- Open the interface **LayoutPresenter**, you are going to find it as shown below,
+
+```java
+    @InjectContext(extensionPoint=MainExtensionPoint.class)
+    void contributeToMainModule(MainContext context);
+```
+The above method only needs a MainContext from the MainExtensionPoint in order to inject it, this method should be implemented within our presenter and we will receive the context at the write time, in our case the context will be provided when all modules finish initialization, this is defined by the domino core.
+
+- Open the **DefaultLayoutPresenter** class and check the implementation of the above method, it should be as shown below :
+
+```java
+@Override
+    public void contributeToMainModule(MainContext context){
+        LOGGER.info("Main context received at presenter "+DefaultLayoutPresenter.class.getSimpleName());
+    }
+```
+
+Well! by default we do nothing, we only log that we had received the context, but this is where we start to add our logic.
+
+By now you might be wondering if we have any test cases to verify that our code is tested and working in the right way, yes we do we have a test for this contribution, as long as this test passes you should know that this code is right and will work on the browser too, have a look at the below test,
+
+- Open the **LayoutClientModuleTest** class, below is the test case,
+
+```java
+@Test
+public void givenLayoutModule_whenContributingToMainExtensionPoint_thenShouldReceiveMainContext() {
+     assertNotNull(presenterSpy.getMainContext());
+}
+```
+The above test case verify that if we contribute with the MainExtensionPoint we are going to receive a MainContext, but the interesting part is not the test case, it's the setup method, notice that the test class extends from the **ModuleTestCase** class and the setup method prepares a complete client application with all the required classes, also fakes and introduce hook methods to be implemented by the extend test class, which concludes that our setup method is nothing but a hook to configure the module under testing, we also replace the configured presenter and view with Spy's to verify that our calls are happening in the right order, please run the test case and see what happens, you should get a green bar indicating the success of the test case, what's more interesting is that this test class is a normal test class, not a GWT specific type of test classes, and there is no special runners to run it, the test cases runs very fast, we write our client side and test it as if it's any normal java code, which means we can also debug the code as if it is any normal java code from IDE instead of the browser.  
+
+*The browser debugging is still an available option with GWT code server.*
+
+In our next task we are going to start implementing an actual UI layout, we will start to see a real UI rather than the usual blank page.
