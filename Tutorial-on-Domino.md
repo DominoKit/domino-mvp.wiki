@@ -283,7 +283,7 @@ When running an empty domino application and the result would be a blank page, i
 The extension point is nothing but a simple interface and it's only job is to provide a context to the contributors, it's simply a type that represent a point at the application that can be extended. The important part is the extension point context, both the extension point and the extension point context interfaces lives inside the **-shared module** in our case **layout-shared**, the implementation of these interfaces goes into the  **-frontend module** in our case **layout-frontend** and it's the frontend module responsibility to deliver the context implementation to the contributing modules within an API in the right time, this API is specifically made for this action , will see these details later on in this tutorial.
 
 #### Contribution?
-Contribution is the process of obtaining an extension point context, as simple as it seems, when a module wants to obtain a context of an extension point it will only register it self as a contributor then it will get a context instance, let's see how we obtained the MainContext of the MainExtensionPoint in our layout-frontend module,
+Contribution is the process of obtaining an extension point context, as simple as it seems, when a module wants to obtain a context of an extension point it will only register itself as a contributor then it will get a context instance, let's see how we obtained the MainContext of the MainExtensionPoint in our layout-frontend module,
 
 - Open the interface **LayoutPresenter**, you are going to find it as shown below,
 
@@ -293,7 +293,7 @@ Contribution is the process of obtaining an extension point context, as simple a
 ```
 The above method only needs a MainContext from the MainExtensionPoint in order to inject it, this method should be implemented within our presenter and we will receive the context at the write time, in our case the context will be provided when all modules finish initialization, this is defined by the domino core.
 
-- Open the **DefaultLayoutPresenter** class and check the implementation of the above method, it should be as shown below :
+- Open the **DefaultLayoutPresenter** class and check the implementation of the above method, it should be as shown below,
 
 ```java
 @Override
