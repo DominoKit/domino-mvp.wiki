@@ -319,3 +319,11 @@ The above test case verify that if we contribute with the MainExtensionPoint we 
 *Browser debugging is still an available option with GWT code server.*
 
 In our next task we are going to start implementing an actual UI layout, we will start to see a real UI rather than the usual blank page.
+
+### **Task 4 : Implementing UI layout** <a name="Task4"></a>
+
+In this task we are going to implement the actual UI, we will learn how to start and use the GWT super dev mode in order to reduce the time required for the GWT compilation when changing some code in the **frontend** and **frontend-ui** modules.
+
+What we are going to do now is to call our view by show() method directly after receiving a main context from the main extension point, we encourage to use the TDD approach that's why we will start with a test case to ensure that the show method is being called when receiving the main context, but remember we already have a test case that ensures we had received a context, we are not going to test that again.
+
+> Domino does not reference any GWT UI framework, actually you are free to use any, it's up to you to decide how you want to build your UI, it even encourage and allow the use of any and many UI frameworks, what we had came up to is an archetype with a default GMD setup that's easy to start with.
