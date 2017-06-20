@@ -327,3 +327,120 @@ In this task we are going to implement the actual UI, we will learn how to start
 What we are going to do now is to call our view by show() method directly after receiving a main context from the main extension point, we encourage to use the TDD approach that's why we will start with a test case to ensure that the show method is being called when receiving the main context, but remember we already have a test case that ensures we had received a context, we are not going to test that again.
 
 > Domino does not reference any GWT UI framework, actually you are free to use any, it's up to you to decide how you want to build your UI, it even encourage and allow the use of any and many UI frameworks, what we had came up to is an archetype with a default GMD setup that's easy to use.
+
+Follow the below steps that will guide you in implementing an UI,
+
+- Open the `LayoutClientModuleTest` class found under the **front-end** module and add the below test case,
+
+```java
+@Test
+public void givenMainContextReceived_thenLayoutViewShouldBecomeVisible() {
+   assertTrue(viewSpy.isVisible());
+}
+```
+When adding the above code you will get a compilation error, you can resolve the assertTrue error by importing the required class, but notice that the isVisible method of the viewSpy is not implemented yet, let us implement it as a getter for the visible field in the viewSpy class called `LayoutViewSpy` found under the **front-end** module as shown below,
+
+```java
+@UiView(presentable=LayoutPresenter.class)
+public class LayoutViewSpy implements LayoutView {
+
+    private boolean visible;
+
+    @Override
+    public IsWidget get() {
+        return null;
+    }
+
+    public boolean isVisible() {
+        return visible;
+    }
+}
+```
+Our test case will definitely fail, run it and notice the red bar indicating the test failure, what we can do in order to pass this test case is to call a method in our view and spy on it, if the method is called we change the visible flag in the viewspy to true as shown below,
+
+- Open the `DefaultLayoutPresenter` class found under the **front-end** module and change the `onMainContextReceived` method implementation to the below implementation,
+
+```java
+@Override
+public void contributeToMainModule(MainContext context){
+	view.show();
+}
+```
+
+the show() method is not in the view interface, we have to add it in the `LayoutView` interface found under the **front-end** module as shown below,
+
+```java
+public interface LayoutView extends View<IsWidget>{
+    void show();
+}
+```
+After we add the show() method to the interface we need to implement it in all our view implementations as explained below,
+
+- Open the `DefaultLayoutView` class found under the **front-end-ui** module and implement the show method, you don't need to add any body. 
+- Open the `LayoutViewSpy` class found under the **front-end** module and implement the show method, set the visible flag to true in the method body as shown below,
+
+```java
+@UiView(presentable=LayoutPresenter.class)
+public class LayoutViewSpy implements LayoutView {
+
+    private boolean visible;
+
+    @Override
+    public IsWidget get() {
+        return null;
+    }
+
+    public boolean isVisible() {
+        return visible;
+    }
+
+    @Override
+    public void show() {
+        this.visible=true;
+    }
+}
+```
+
+Let's go back and run the test again, this time we should see a green bar indicating the success of our test case, this means that our flow is working as intended, but notice that we only test if the show method is being called we don't test if it is actually attached to the DOM or how it is being added to the page, this part is up to the actual view implementation.
+
+Next we are going to add a simple layout to our page with a header and a body as explained below,
+
+- Open the `DefaultLayoutView.ui.xml` found under the **front-end-ui**, remove the `div` tag and replace it with the following,
+
+```xml
+<m:MaterialHeader depth="996" layoutPosition="FIXED" width="100%">
+    <m:MaterialNavBar ui:field="appNav" backgroundColor="BLUE_LIGHTEN_1">
+	    <m:MaterialNavBrand marginLeft="20" text="Demo"/>
+	</m:MaterialNavBar>
+</m:MaterialHeader>
+<m:MaterialPanel ui:field="mainPanel">
+</m:MaterialPanel>
+```
+
+- Open the `DefaultLayoutView` class found under **front-end-ui** module, and remove the `mainDiv` field.
+- In the show method body, set add the view class to the RootPanel, the final result should be as below,
+ 
+```java
+@UiView(presentable = LayoutPresenter.class)
+public class DefaultLayoutView extends Composite implements LayoutView{
+
+    interface DefaultLayoutViewUiBinder extends UiBinder<HTMLPanel, DefaultLayoutView> {
+    }
+
+    private static DefaultLayoutViewUiBinder ourUiBinder = GWT.create(DefaultLayoutViewUiBinder.class);
+
+    public DefaultLayoutView() {
+        initWidget(ourUiBinder.createAndBindUi(this));
+    }
+
+    @Override
+    public IsWidget get() {
+        return this;
+    }
+
+    @Override
+    public void show() {
+        RootPanel.get().add(this);
+    }
+}
+```
