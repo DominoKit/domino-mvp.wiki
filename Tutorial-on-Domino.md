@@ -444,3 +444,35 @@ public class DefaultLayoutView extends Composite implements LayoutView{
     }
 }
 ```
+##### **What about testing here?**
+We already have a test class ready to start testing, it uses GWTMokito to run tests, we don't want to go through faking and testing the UI we don't force it.
+
+Now we're done, the layout is added to our blank page which means that our page is not blank anymore. Execute **mvn clean install** goal then run the application, open any browser and visit **http://localhost:8080**
+
+> In case the page is still blank press `CTRL+F5`.
+
+The page would look like the below image,
+
+![enter image description here](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/010_demo_layout_first_run.png)
+
+
+Things are going extremely well, but do we need to build the application each and every time we change something in the UI?! **No** we use GWT super dev mode!
+
+follow the below steps in order to configure GWT super dev mode in your application,
+
+- Open the how-to.txt file and copy the below command from the second step.
+
+```shell
+mvn gwt:codeserver -pl *-frontend -am
+```
+- Paste the command in any Intellij terminal and execute it.
+- Open the folder `.vertx` found under the domino-demo-backend module and delete it.
+- Wait until the code server is ready, then go back to the browser and hit **CTRL+F5**.
+- A compilation will be triggered in the browser, wait until the compilation is done, then we are ready to go.
+
+Now let's change something and see what happens
+
+- Open **DefaultLaoutView.ui.xml** and change the Material navigation bar `MaterialNavBar` background color from `BLUE_LIGHTEN_1` to `RED_LIGHTEN_1`, and hit CTRL+F5 on the browser.
+- A quick compilation will be triggered, the header should be red instead of blue.
+
+### **Task 5 : Introducing new extension points** <a name="Task5"></a>
