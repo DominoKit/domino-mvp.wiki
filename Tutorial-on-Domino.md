@@ -511,3 +511,91 @@ public class FakeLayoutContribution implements Contribution<LayoutExtensionPoint
 }
 ```
 *In this way we obtain a context from an extension point, if you are wondering about the `InjectContext` annotation we had used before, we used it to generate a class the same as the above class, and then we deliver the context to the presenter, check the generated classes and look at the `target/generated-sources/annotation` folder of the `layout-frontend` module.*
+
+**let's continue!** The test case is still not compiling, we still need to create the fakeContribution instance, or to be more specific we need to obtain that instance since we annotated the class with `@Contribute` and the instance will be automatically created and configured as part of our test module, follow the below steps in order to compile our code,
+
+- In the `LayoutClientModuleTest` class found under the **layout-frontend** module, create a new field as shown below,
+
+```java
+private FakeLayoutContribution fakeContribution;
+```
+- In the setup method add the below line at the end of the method,
+
+```java
+fakeContribution=testModule.getContribution(FakeLayoutContribution.class);
+
+**Now the code compiles but yet a failing test case!**
+
+> Run the test case if you end up with an exception of a view not found, it means that you need to rebuild your project in order for the APT to generate the required code, from Intellij menu select Build -> rebuild project, then run the test case again.
+
+We need to pass our test case, we need to deliver a LayoutContext implementation to the contributors, but before that we need to decide when to do it before how to do it.
+
+**When to do it?** 
+
+The right time is after we add the layout, when it's ready to hold the content and to display them on the page, and that is exactly after we call the show method in our presenter.
+
+**How to do it?**
+
+- Open the `DefaultLayoutPresenter` class found under the  **layout-frontend** module, and add the below code right after the **view.show()** line,
+
+```java
+applyContributions(LayoutExtensionPoint.class, (LayoutExtensionPoint) () -> new LayoutContext() {});
+```
+
+Run the test case again, you should get a green bar indicating the success of the test case, this means that we made sure if any module contributes to our extension point will receive a context.
+
+Now we need to show the content in the main panel, follow the below steps,
+
+- Open the `LayoutClientModuleTest` class found under the **layout-frontend** module and add the below test case,
+```java
+@Test
+    public void givenContributionToLayoutExtensionPoint_whenContextShowContentIsCalled_theContentShouldShowTheContent(){
+        LayoutContext.Content content= () -> null;
+        fakeContribution.getLayoutContext().showContent(content);
+        assertEquals(viewSpy.getContent(), content);
+    }
+```
+*Again the test case won't compile, we have to add the code that compiles it*
+
+- Open the `LayoutContext` interface found under the **layout-shared** module and change it as shown below,
+
+```java
+public interface LayoutContext extends Context {
+    interface Content extends IsWidget {}
+    void showContent(Content content);
+}
+```
+
+- Open the `LayoutViewSpy` class found under the **layout-frontend** module, add  the `content` field with  a getter method.
+
+```java
+@UiView(presentable=LayoutPresenter.class)
+public class LayoutViewSpy implements LayoutView {
+
+    private boolean visible;
+    private LayoutContext.Content content;
+
+    @Override
+    public IsWidget get() {
+        return null;
+    }
+
+    public boolean isVisible() {
+        return visible;
+    }
+
+    @Override
+    public void show() {
+        this.visible=true;
+    }
+
+    public LayoutContext.Content getContent() {
+        return content;
+    }
+}
+```
+- Open the `DefaultLayoutPresenter` class found under the **layout-frontend** module, and fill the **contributeToMainModule** method with the below code in order to reflect the changes in the LayoutContext interface,
+
+```java
+applyContributions(LayoutExtensionPoint.class, (LayoutExtensionPoint) () -> (LayoutContext) content -> {});
+```
