@@ -1,1 +1,1 @@
-[ProgressSoft ](https://www.progressoft.com/)
+![companylogo](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/companylogo.png) [ProgressSoft Production ](https://www.progressoft.com/)
