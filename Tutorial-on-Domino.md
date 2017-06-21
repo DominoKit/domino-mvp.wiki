@@ -599,3 +599,59 @@ public class LayoutViewSpy implements LayoutView {
 ```java
 applyContributions(LayoutExtensionPoint.class, (LayoutExtensionPoint) () -> (LayoutContext) content -> {});
 ```
+**The test case compiles but fails with a null pointer exception since we didn't set the content in the spy.**
+
+- Open the default presenter class called `DefaultLayoutPresenter` found under the **layout-frontend** module and update it as shown below,
+
+```java
+@Presenter
+public class DefaultLayoutPresenter extends BaseClientPresenter<LayoutView> implements LayoutPresenter {
+
+    @Override
+    public void contributeToMainModule(MainContext context){
+        view.show();
+        applyContributions(LayoutExtensionPoint.class, (LayoutExtensionPoint) () ->(LayoutContext) content -> {
+            view.showContent(content);
+        });
+    }
+}
+```
+The code won't compile, add the **showContent** method to the view interface called `LayoutView` found under the **layout-frontend** module as shown below,
+
+```java
+public interface LayoutView extends View<IsWidget>{
+    void show();
+    void showContent(LayoutContext.Content content);
+}
+```
+- Open the `LayoutViewSpy` class found under the **layout-frontend** module and implement the method as shown below,
+
+```java
+@Override
+public void showContent(LayoutContext.Content content) {
+    this.content=content;
+}
+```
+- Open the `DefaultLayoutView` class found under the **layout-frontend-ui** module, add an empty implementation for the showContent method.
+
+**Rebuild** the project and run the test case again, see a green bar indicating the success of the test case.
+
+>Good Practice: run all the test cases in the test class when changing the code to make sure that we didn't break any tests.
+
+One thing left, is to implement the actual **showContent** in the actual layout view, as shown below steps,
+
+- Open the `DefaultLayoutView` class found under the **layout-frontend-ui** module, add the below field,
+
+```java
+@UiField
+MaterialPanel mainPanel;
+```
+
+- Fill the **showContent** method body with the below code,
+
+```java
+mainPanel.clear();
+mainPanel.add(content);
+```
+
+We are done, if you still have the code server and the application running just hit the browser, there is no changes on the UI, but to make sure that the application is working correctly.
