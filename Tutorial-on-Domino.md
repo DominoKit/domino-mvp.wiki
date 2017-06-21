@@ -476,3 +476,38 @@ Now let's change something and see what happens
 - A quick compilation will be triggered, the header should be red instead of blue.
 
 ### **Task 5 : Introducing new extension points** <a name="Task5"></a>
+
+The layout is ready, but we need to make a use of it by showing more components at the main panel of the layout, we do this in a clean way, which means we never depend on a concrete implementation of the layout and we don't add any on the **layout-frontend** module or **layout-frontend-ui** module, we want to add these components without changing the implementation of the layout module.   
+
+When we don't depend on the actual implementation of the **layout-frontend** module, it allows us to change our layout implementation anytime, without worrying about breaking other modules that uses the layout, this happens by introducing new extension points, the module that use the layout would depend on the **layout-shared** module that contains interfaces and data-structures only, the **layout-shared** module contains an extension point interface and a context interface ready to use, keep in mind that the context is still empty other modules will fill in the context in order to show content at the main panel of the layout.
+
+We will start by adding the API in the `LayoutContext` , but at first we will do a test case for it as described below steps,
+
+- Open the `LayoutClientModuleTest` test class found under the **layout-frontend** module and add the below test case,
+
+```java
+@Test
+public void givenLayoutModule_whenContributingToLayoutExtensionPoint_shouldObtainLayoutContext(){
+    assertNotNull(fakeContribution.getLayoutContext());
+}
+```
+The fakeContribution is to confirm that there is a contribution from a module to the layout extension point in which it will receive a layout context, notice that the fakeContribution does not compile because we didn't create a fake contribution yet, below steps will guide you through creating a fake contributor, 
+
+- Create a new class in the test source folder that implements `Contribution` interface under the **layout-frontend** module as shown below,
+```java
+@Contribute
+public class FakeLayoutContribution implements Contribution<LayoutExtensionPoint> {
+
+    private LayoutContext layoutContext;
+
+    @Override
+    public void contribute(LayoutExtensionPoint extensionPoint) {
+        this.layoutContext=extensionPoint.context();
+    }
+
+    public LayoutContext getLayoutContext() {
+        return layoutContext;
+    }
+}
+```
+*In this way we obtain a context from an extension point, if you are wondering about the `InjectContext` annotation we had used before, we used it to generate a class the same as the above class, and then we deliver the context to the presenter, check the generated classes and look at the `target/generated-sources/annotation` folder of the `layout-frontend` module.*
