@@ -523,11 +523,12 @@ private FakeLayoutContribution fakeContribution;
 
 ```java
 fakeContribution=testModule.getContribution(FakeLayoutContribution.class);
+```
 
 **Now the code compiles but yet a failing test case!**
 
-> Run the test case if you end up with an exception of a view not found, it means that you need to rebuild your > project in order for the APT to generate the required code, from Intellij menu select Build -> rebuild 
-> project, then run the test case again.
+> Run the test case if you end up with an exception of a view not found, it means that you need to rebuild your project in order for the APT to generate the required code, from Intellij menu select Build -> rebuild 
+project, then run the test case again.
 
 We need to pass our test case, we need to deliver a LayoutContext implementation to the contributors, but before that we need to decide when to do it before how to do it.
 
