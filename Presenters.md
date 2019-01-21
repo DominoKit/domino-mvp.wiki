@@ -1,3 +1,5 @@
+#### Presenter
+
 Presenters are classes that holds the business logic part of a domino-mvp module, it should not hold UI code, in a presenter you can do server calls, implement validation, route from one presenter to another and fire events...etc.
 
 The simplest presenter in a domino-mvp module should look like this :
@@ -36,4 +38,40 @@ Now in addition to the `onActivated` super method we have few more :
 > for using these method the view interface should extend from `ContentView` more about this when we talk about the views.
 
  
+#### Presenter command
+
+Since manually creating and instance of a presenter using the `new` keyword will not initialize the presenter properly, and will not inject the view into the presenter we need a way to obtain and instance of a presenter to call any of its public API, presenter commands does this, each presenter comes associated with a presenter command, a presenter command will be auto generated and will have the name that is same as the presenter with the `Command` postfix.
+
+example
+
+for presenter :
+
+```java
+@Presenter
+public class SamplePresenter extends ViewBaseClientPresenter<ViewInterface> {
+}
+```
+
+the generated command will be :
+
+```java
+@Command
+public class SamplePresenterCommand extends PresenterCommand<SamplePresenter> {
+}
+```
+
+Using a presenter command
+
+```java
+new SamplePresenterCommand()
+   .onReady(presenter -> //call some presenter api with this instance)
+   .send();
+```
+
+this will make sure the presenter is properly initialized before the `onReady` handler is called.
+
+domino-mvp internally depends on presenter commands in many of its parts.
+
+
+
 
