@@ -2,5 +2,5 @@
 
 * [[Home]]
 * [[Domino Archetypes]]
-* [[Tutorial on Domino]]
+* [[ٍStartup tasks]]
 
