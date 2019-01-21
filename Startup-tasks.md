@@ -30,7 +30,7 @@ public class SampleAsyncStartUpTask extends AsyncClientStartupTask<SomeObject> {
                     complete(someObjectInstance);
                 })
                 .onFailed(err -> {
-                    LOGGER.error("failed to load labels : ", err);
+                    LOGGER.error("server call failed : ", err);
                     complete(someObjectInstance);
                 })
     }
