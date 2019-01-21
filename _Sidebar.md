@@ -2,5 +2,5 @@
 
 * [[Home]]
 * [[Domino Archetypes]]
-* [[ٍStartup tasks]]
+* [[Startup tasks]]
 
