@@ -72,6 +72,113 @@ this will make sure the presenter is properly initialized before the `onReady` h
 
 domino-mvp internally depends on presenter commands in many of its parts.
 
+#### Presenter proxy
+
+Even though we can always override the presenter super class method to work with presenters bu there is a declarative way to deal with presenters that makes working with them easier and adds some interesting features, this is called a presenter proxy, presenter proxy works as a super class for the actual presenter which will be automatically generated from the presenter proxy.
+
+the simplest presenter proxy looks like a normal presenter : 
+
+```java
+@PresenterProxy
+public class SamplePresenter extends ViewBaseClientPresenter<ViewInterface> {
+}
+```
+this looks like a normal presenter, which is true the generated presenter will almost look the same, this will generate the following presenter :
+
+```java
+@Presenter
+public class SamplePresenter_Proxy extends SamplePresenter {
+}
+```
+lets spice the things a little 
+##### @OnInit
+
+lets add 2 methods in the proxy and annotate them with `@OnInit`
+```java
+@PresenterProxy
+public class SamplePresenter extends ViewBaseClientPresenter<ViewInterface> {
+
+    @OnInit
+    public void initFoo(){
+        //do some initialization here
+    }
+
+    @OnInit
+    public void initBar(){
+        //do some initialization here
+    }
+}
+```
+
+the generated presenter will look like this :
+
+```java
+@Presenter
+public class PageAPresenter_Proxy extends PageAPresenter {
+  @Override
+  protected void onActivated() {
+    initFoo();
+    initBar();
+  }
+}
+```
+
+the `onActivated` now is implemented and calls both annotated methods in the order of deceleration on the class, you annotate as many as you wish init methods in the proxy.
+
+##### @OnReveal , @OnRemove
+
+these tow annotations allows you any number of methods to be called by the `revealHandler`/`removeHandler`, sample : 
+
+```java
+@PresenterProxy
+public class SamplePresenter extends ViewBaseClientPresenter<ViewInterface> {
+    @OnReveal
+    public void applyFoo(){
+        //view is revealed, apply something
+    }
+
+    @OnReveal
+    public void applyBar(){
+        //view is revealed, apply something
+    }
+
+    @OnRemove
+    public void cleanUpFoo(){
+        //view is removed, cleanup something
+    }
+
+    @OnRemove
+    public void cleanUpBar(){
+        //view is removed, cleanup something
+    }
+}
+```
+
+the generated code will be : 
+
+```java
+@Presenter
+public class PageAPresenter_Proxy extends PageAPresenter {
+  @Override
+  public DominoView.RevealedHandler getRevealHandler() {
+    return ()-> {
+      applyFoo();
+      applyBar();
+    } ;
+  }
+
+  @Override
+  public DominoView.RemovedHandler getRemoveHandler() {
+    return ()-> {
+      cleanUpFoo();
+      cleanUpBar();
+    } ;
+  }
+}
+```
+
+now the methods are called inside the correct handler in the order of deceleration.
+
 
 
 
