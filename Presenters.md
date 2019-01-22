@@ -180,5 +180,44 @@ public class PageAPresenter_Proxy extends PageAPresenter {
 now the methods are called inside the correct handler in the order of deceleration.
 
 
+#### @Slot
+
+This annotation on class level will define the reveal slot for the presenter
+
+Sample
+
+```java
+@PresenterProxy
+@Slot("content")
+public class SamplePresenter extends ViewBaseClientPresenter<ViewInterface> {
+}
+```
+
+the generated code will be : 
+
+```java
+@Presenter
+@Slot("content")
+public class SamplePresenter_Proxy extends SamplePresenter {
+  @Override
+  public String revealSlot() {
+    return "content";
+  }
+}
+```
+
+Notice how the annotation is being copied to the generated class to be picked up by other processors.
+
+### Routing presenters
+
+By default in domino-mvp you can activate presenters by firing/listing on domino-events, using presenters commands, or registering a listener for the url changes in a startup task, but with the presenter proxy you dont need to write this routing code, instead you can use the declarative annotations : 
+
+#### @AutoRoute
+
+this annotation will generate the required code to listen on the url changes and and activate the presenter based on a token and a filter for the token, Sample : 
+
+
+
+
 
 
