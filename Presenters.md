@@ -377,6 +377,67 @@ to get a fragment parameter use `state.normalizedToken().getFragmentParameter("p
 Query parameters are accessible from the actual token so just use `state.token().getQueryParameter("paramName")`
 
 
+#### Revealing the view
+
+The routing we did before did not attempt to reveal the presenter view content in the page, this because we didnt direct the presenter to do so, we can manually reveal the content using the `reveal()` or `revealInSlot` methods.
+
+the `reveal` method will reveal the view in the slot defined by the `revealSlot` method, while `revealInSlot` will allow you to dynamically pick the slot in which the view will be revealed.
+
+we can enable auto revealing the view in a declarative way.
+
+#### @AutoRveal
+
+using this annotation will require the `@Slot` annotation to be added on the class or the method `revealSlot` to be implemented, when we add this annotation on the class then when the routing happens the view will be automatically revealed in the designated slot. Sample
+
+```java
+@AutoRoute(token="watch-list/movies/:movieName")
+@AutoReveal
+@Slot("content")
+public class SamplePresenter extends ViewBaseClientPresenter<ViewInterface> {
+}
+```
+
+the generated code will be like this
+
+```java
+@StartupTask
+public class SamplePresenter_ProxyHistoryListenerTask implements ClientStartupTask {
+  @Override
+  public void execute() {
+    ClientApp.make().getHistory().listen(TokenFilter.exactMatch("watch-list/movies"), state -> {
+       new SamplePresenter_ProxyCommand().onPresenterReady(presenter -> {
+        presenter.reveal();
+      } ).send();
+    } );
+  }
+}
+```
+
+notice the call to the reveal method of the presenter.
+
+#### @OnBeforeReveal
+
+Sometimes we need some control over the auto reveal, this is what the `@OnBeforeReveal` annotation is used for, when this annotation is added on a method that returns a `boolean` it will be evaluated before revealing the view if it returns `true` the reveal will happens, otherwise the view will not be revealed. Sample
+
+```java
+@AutoRoute(token="watch-list/movies/:movieName")
+@AutoReveal
+@Slot("content")
+public class SamplePresenter extends ViewBaseClientPresenter<ViewInterface> {
+
+    @OnBeforeReveal
+    public boolean validateOnReveal(){
+        // true  : will reveal the view.
+        // false : view will not be automatically revealed
+        return true;
+    }
+}
+```
+
+
+
+
+
 
 
 
