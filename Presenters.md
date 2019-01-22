@@ -91,9 +91,12 @@ public class SamplePresenter_Proxy extends SamplePresenter {
 }
 ```
 lets spice the things a little 
+
+
 ##### @OnInit
 
 lets add 2 methods in the proxy and annotate them with `@OnInit`
+
 ```java
 @PresenterProxy
 public class SamplePresenter extends ViewBaseClientPresenter<ViewInterface> {
@@ -124,6 +127,8 @@ public class PageAPresenter_Proxy extends PageAPresenter {
 ```
 
 the `onActivated` now is implemented and calls both annotated methods in the order of deceleration on the class, you annotate as many as you wish init methods in the proxy.
+
+> Annotated methods in super classes will be also included.
 
 ##### @OnReveal , @OnRemove
 
@@ -179,6 +184,7 @@ public class PageAPresenter_Proxy extends PageAPresenter {
 
 now the methods are called inside the correct handler in the order of deceleration.
 
+> Annotated methods in super classes will be also included.
 
 #### @Slot
 
@@ -239,6 +245,85 @@ public class SamplePresenter_ProxyHistoryListenerTask implements ClientStartupTa
 ```
 
 this code will listen for the browser url, and only when it is exactly matches the token specified it will activate the presenter by sending a command.
+
+#### @OnRouting
+
+If you wish to do some work when ever a routing to the presenter happens you can add any number of methods annotated with this annotation, Sample : 
+
+```java
+@PresenterProxy
+@AutoRoute(token="watch-list/movies")
+public class SamplePresenter extends ViewBaseClientPresenter<ViewInterface> {
+    @OnRouting
+    public void doFoo(){
+        //do something here
+    }
+
+    @OnRouting
+    public void doBar(){
+        //do something here
+    }
+}
+```
+
+the generated code will be : 
+
+```java
+@StartupTask
+public class SamplePresenter_ProxyHistoryListenerTask implements ClientStartupTask {
+  @Override
+  public void execute() {
+    ClientApp.make().getHistory().listen(TokenFilter.exactMatch("watch-list/movies"), state -> {
+       new SamplePresenter_ProxyCommand().onPresenterReady(presenter -> {
+        presenter.doFoo();
+        presenter.doBar();
+      } ).send();
+    } );
+  }
+}
+```
+
+the methods will be called when ever the routing happens in the order of deceleration.
+
+> Annotated methods in super classes will be also included.
+
+#### @FilterToken
+
+by default all routing happens with exact match of token, but this can be customized using this annotation on a `static` method that returns a different TokenFilter, this needs to be static since it will be called before the presenter is actually activated or created. Sample : 
+
+```java
+@PresenterProxy
+@AutoRoute(token="watch-list/movies")
+public class SamplePresenter extends ViewBaseClientPresenter<ViewInterface> {
+    @FilterToken
+    public static TokenFilter filter(String token){
+        return TokenFilter.startsWith(token);
+    }
+}
+```
+
+the generated code will be like : 
+
+```java
+@StartupTask
+public class SamplePresenter_ProxyHistoryListenerTask implements ClientStartupTask {
+  @Override
+  public void execute() {
+    ClientApp.make().getHistory().listen(SamplePresenter_Proxy.filter("watch-list/movies"), state -> {
+       new SamplePresenter_ProxyCommand().onPresenterReady(presenter -> {
+      } ).send();
+    } );
+  }
+}
+```
+
+notice how the `exactMatch` now is changed to a call to the annotated method that returns a `TokenFilter`
+
+the processor will recursively look for a method annotated as `@FilterToken`
+
+
+
+
 
 
 
