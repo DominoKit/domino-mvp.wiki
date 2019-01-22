@@ -321,6 +321,60 @@ notice how the `exactMatch` now is changed to a call to the annotated method tha
 
 > the processor will recursively look for a static method annotated as `@FilterToken` starting from the class annotated with `@PresenterProxy` down into the super classes until it find the first match.
 
+##### Passing path parameters
+
+The token can accept variable parameters values for paths part, query parameters part, and fragments part
+
+example token `/path1/:pathParameter/path3?param1=value1&param2=:value2Param&param3=value3#fargment1/:fragmentParam/fragment3`
+
+in the above token all parts starts with `:` means that the token can accept any value as a substitute for these parameters
+
+example : 
+
+`@AutoRoute(token = "watch-list/movies/:movieName")`
+
+an exact match will accept any value for the `movieName`
+so all the following will actually route to the presenter : 
+
+`watch-list/movies/alians`
+
+`watch-list/movies/titanic`
+
+`watch-list/movies/galdiator`
+
+`watch-list/movies/xyz`
+
+> Most of the token filters will accept and will work with variable parameters in the token, but some will not, like `TokenFilter.containsPaths` which cant determine which part of the token to be normalized with parameter as it takes a set of paths as an argument.
+
+#### Obtaining path parameters and fragment parameters
+#### @RoutingState
+
+when a routing happens you can always obtain an instance of the state token that was responsible of the routing, by obtaining this state you read the passed variable parameters and query parameters from the token, use the `@RoutingState` annotation on a set method to set the routing state into any field you defined in the presenter proxy. Sample
+
+```java
+@PresenterProxy
+@AutoRoute(token="watch-list/movies/:movieName")
+public class SamplePresenter extends ViewBaseClientPresenter<ViewInterface> {
+    
+    private DominoHistory.State state;
+
+    @RoutingState
+    public void setState(DominoHistory.State state){
+        this.state = state;
+    }
+
+    @OnRouting
+    public void doSomethingWithTheState(){
+        state.normalizedToken().getPathParameter("movieName");
+    }
+}
+```
+
+with this you will obtain an instance of the state, the `State` has lots of useful methods to deal with history, we will talk more about this when we talk about dealing with history api in domino-mvp, but now we are interested in the `NormalizedToken` from the state, this contains normalized token and all path and fragment parameters obtained from the URL token, see how we were able to get the movie name from the normalize token.
+
+to get a fragment parameter use `state.normalizedToken().getFragmentParameter("paramName");`
+
+Query parameters are accessible from the actual token so just use `state.token().getQueryParameter("paramName")`
 
 
 
