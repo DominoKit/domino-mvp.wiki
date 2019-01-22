@@ -216,7 +216,29 @@ By default in domino-mvp you can activate presenters by firing/listing on domino
 
 this annotation will generate the required code to listen on the url changes and and activate the presenter based on a token and a filter for the token, Sample : 
 
+```java
+@PresenterProxy
+@AutoRoute(token="watch-list/movies")
+public class SamplePresenter extends ViewBaseClientPresenter<ViewInterface> {
+}
+```
 
+this code will generate the following startup task
+
+```java
+@StartupTask
+public class SamplePresenter_ProxyHistoryListenerTask implements ClientStartupTask {
+  @Override
+  public void execute() {
+    ClientApp.make().getHistory().listen(TokenFilter.exactMatch("watch-list/movies"), state -> {
+       new SamplePresenter_ProxyCommand().onPresenterReady(presenter -> {
+      } ).send();
+    } );
+  }
+}
+```
+
+this code will listen for the browser url, and only when it is exactly matches the token specified it will activate the presenter by sending a command.
 
 
 
