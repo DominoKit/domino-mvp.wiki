@@ -319,7 +319,9 @@ public class SamplePresenter_ProxyHistoryListenerTask implements ClientStartupTa
 
 notice how the `exactMatch` now is changed to a call to the annotated method that returns a `TokenFilter`
 
-the processor will recursively look for a method annotated as `@FilterToken`
+> the processor will recursively look for a static method annotated as `@FilterToken` starting from the class annotated with `@PresenterProxy` down into the super classes until it find the first match.
+
+
 
 
 
