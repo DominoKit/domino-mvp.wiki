@@ -83,4 +83,4 @@ we can listen to events in a presenter using the `@ListenTo` annotation. Sample
 
 when ever this event is fired the method will be called.
 
-we can listen to as many events as we want, and domino-mvp will search for methods annotated with @ListenTo` recursively in the presenter and it super classes. 
+we can listen to as many events as we want, and domino-mvp will search for methods annotated with `@ListenTo` recursively in the presenter and it super classes. 
