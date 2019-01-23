@@ -39,5 +39,71 @@ with this the framework will link this view with the right presenter, and when t
 > Notice if we are using `@PresenterProxy` annotation on the presenter then we need to link the view to the generated presenter not the annotated one, e.g :  `PersonPresenter_Proxy` or we can use the class annotated as `@PresenterProxy` but we specify in the view that this is a proxy in the `@UiView` annotation e.g use :
 `@UiView(presentable = PersonPresenter.class, proxy = true)`
 
+inside the presenter you always have access to the `view` field which is the view instance.
+
+#### UI handlers
+
+The view interface is how presenters interact with presenters without having access to its implementation, we need the same thing for views to interact with presenters, this is what we call UI handlers.
+
+the `UiHandlers` is a marker interface, to implement UI handlers create an interface that extends the `UiHandlers` interface and add what ever methods in it. then make your view interface extends the interface `HasUiHandlers` passing your created UiHandlers interface as a generic type, this will add the method `setUihandlers` to your view.
+
+in the presenter create an implementation of the created Uihandlers interface and pass it to the view using the `setUiHandlers` method, in the view implementation now you can call methods from the injected ui handlers implementation.
+
+to make things easier, you can make your presenter implements the created ui handlers interface and, the domino-mvp framework will auto check if the view implements the `HasUiHandlers` interface and your presenter implements the `UiHandlers` interface it will automatically inject the presenter as the ui handlers of the view and will call `setUiHandlers` for you in the presenter initialization phase.
+
+Sample : 
+
+Presenter
+
+```Java
+@PresenterProxy
+public class PersonPresenter extends ViewBaseClientPresenter<PersonView> implements PersonView.PersonUiHandlers {
+    @Override
+    public void onDeletePerson(String name) {
+        //the user interacted with the view to delete a person, do the actuall delete here.
+    }
+}
+```
+View interface
+
+```java
+public interface PersonView extends ContentView, HasUiHandlers<PersonView.PersonUiHandlers> {
+    void setName(String personName);
+
+    interface PersonUiHandlers extends UiHandlers{
+        void onDeletePerson(String name);
+    }
+}
+```
+
+View implementation
+
+```java
+@UiView(presentable = PersonPresenter_Proxy.class)
+public class PersonViewImpl implements PersonView {
+
+    private HTMLDivElement root = div().asElement();
+    private PersonUiHandlers uiHandlers;
+
+    @Override
+    public void setName(String personName) {
+        root.textContent = personName;
+        
+        //something happened to delete the user 
+        uiHandlers.onDeletePerson(personName);
+    }
+
+    @Override
+    public Content getContent() {
+        return (Content<HTMLDivElement>) () -> root;
+    }
+
+    @Override
+    public void setUiHandlers(PersonUiHandlers uiHandlers) {
+        this.uiHandlers = uiHandlers;
+    }
+}
+```
+
 
  
