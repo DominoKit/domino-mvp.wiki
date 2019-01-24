@@ -162,9 +162,9 @@ the other one will always append the new content to the wrapped content and will
 Sample : 
 
 ```java
-        SlotRegistry.registerSlot("content", SingleElementSlot.of(layout.getContentPanel()));
-        SlotRegistry.registerSlot("menu", SingleElementSlot.of(layout.getLeftPanel()));
-        SlotRegistry.registerSlot("settings", AppendElementSlot.of(layout.getRightPanel()));
+SlotRegistry.registerSlot("content", SingleElementSlot.of(layout.getContentPanel()));
+SlotRegistry.registerSlot("menu", SingleElementSlot.of(layout.getLeftPanel()));
+SlotRegistry.registerSlot("settings", AppendElementSlot.of(layout.getRightPanel()));
 ```
 
 the views implementations that extends from the `BaseElementView` will have to register slot using the template method `getSlots` inherited from the base class, Sample : 
@@ -178,6 +178,15 @@ the views implementations that extends from the `BaseElementView` will have to r
     }
 ```
 
+Slots works like stacks, you can always register slots with the same name wrapping different elements, when you register a new slot with a name that is already registered you will be overriding the old slot until the new added slot is removed, then the old slot will become the active slot. Sample : 
+
+Assume we registered two slots, slot `content` wrapping `elementA` and slot `left` wrapping element `elementB` then `elementA` will be the active `content` slot and `elementB` is the active `left` slot, when ever a view is reveled in the content slot it will be shown in the inside `elementA`.
+
+now if we register a new slot `content` wrapping `elementC`, then `elementC` will become the active `content` slot, when ever a view is revealed in the content slot it will be shown inside `elementC` now.
+
+now if we call `SlotRegistry.removeSlot("content")` we will be removing the content slot that wraps `elementC` and `elementA` will become the active content slot again. if we call remove again we will remove the content slot completely.
+
+For views that extends from `BaseElementView` when ever the view is revealed it will automatically register the slots returned from the `getSlots` method and when the view is removed from the DOM it will automatically remove these slots.
 
 
 
