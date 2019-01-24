@@ -167,7 +167,9 @@ SlotRegistry.registerSlot("menu", SingleElementSlot.of(layout.getLeftPanel()));
 SlotRegistry.registerSlot("settings", AppendElementSlot.of(layout.getRightPanel()));
 ```
 
-the views implementations that extends from the `BaseElementView` will have to register slot using the template method `getSlots` inherited from the base class, Sample : 
+the views implementations that extends from the `BaseElementView` will have to register slot using the template method `getSlots` inherited from the base class, 
+
+Sample : 
 
 ```java
     @Override
