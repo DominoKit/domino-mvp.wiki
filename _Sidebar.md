@@ -6,5 +6,5 @@
 * [[Presenters]]
 * [[Events]]
 * [[Views]]
-* [[Hsitory]]
+* [[History]]
 
