@@ -105,5 +105,80 @@ public class PersonViewImpl implements PersonView {
 }
 ```
 
+#### BaseElementView
+
+When we directly implement `ContentView` we are implementing the raw interface, which means there will be a lot of wiring that we need to do to make the view works as expected with its presenter, for example, by directly implementing `ContentView` we have to implement the wiring to tell the presenter when our view attached/detached from the DOM, also how does our view recreate the content when ever it needs re-render.
+
+The `BaseElementView` is a generic abstract class that implements all this wiring for you, in most of the cases you will need to extend from this class, and there will be some abstract method you need to implement like `init` and `createRoot`.
+
+in the `createRoot` you create and return the element that represent the root element of the view, in the `init` you receive the created element to initialize it with the desired content. the reset in the view remains the same. Sample
+
+```java
+@UiView(presentable = SamplePresenter_Proxy.class)
+public class PersonViewImpl extends BaseElementView<HTMLDivElement> implements PersonView {
+
+
+    private PersonUiHandlers uiHandlers;
+
+    @Override
+    public void setName(String personName) {
+        root.textContent = personName;
+
+        //something happened to delete the user
+
+        uiHandlers.onDeletePerson(personName);
+    }
+
+    @Override
+    protected void init(HTMLDivElement root) {
+        root.textContent = "No name specified yet";
+    }
+
+    @Override
+    public HTMLDivElement createRoot() {
+        return div().asElement();
+    }
+
+    @Override
+    public void setUiHandlers(PersonUiHandlers uiHandlers) {
+        this.uiHandlers = uiHandlers;
+    }
+}
+```
+
+this view will automatically inform the presenter when ever its root element is attached/detached from the DOM, and will automatically re-drawn when it is requested to be revealed again.
+
+there is only few cases when you cant extends from `BaseElementView` such as when the view does not have a single root element, like layout that consist of several sections appended to the page body.
+
+#### Slots
+
+In presenters we can call `reveal` and `revealInSlot`, reveal will reveal the view in the slot defined by the presenter returned by `revealSlot` method, while revealInSlot` allow revealing the view in a custom slot.
+
+Slots are names areas in the page, you can create a slot from any element in the page, Slot can be registered using the `SlotRegistry` by calling `registerSlot(String key, Slot slot)` so basically you pass a key and an implementation of `Slot` where `Slot` is an interface with a single method `updateContent(Content content)`.
+
+meanwhile `Slot` is a raw interface the framework has some useful implementations, like `SingleElementSlot` and `AppendElementSlot` , the first is designed to allow one content to be added to the element wrapped in the slot, which means every time the content is updated the old content will be removed and the new content will be added.
+the other one will always append the new content to the wrapped content and will not remove the old content, the clearing of the old is left for the implementation of the view.
+
+Sample : 
+
+```java
+        SlotRegistry.registerSlot("content", SingleElementSlot.of(layout.getContentPanel()));
+        SlotRegistry.registerSlot("menu", SingleElementSlot.of(layout.getLeftPanel()));
+        SlotRegistry.registerSlot("settings", AppendElementSlot.of(layout.getRightPanel()));
+```
+
+the views implementations that extends from the `BaseElementView` will have to register slot using the template method `getSlots` inherited from the base class, Sample : 
+
+```java
+    @Override
+    public SlotsEntries getSlots() {
+        return SlotsEntries.create()
+                .add("content", SingleElementSlot.of(root))
+                .add("details", SingleElementSlot.of(detailsContainer));
+    }
+```
+
+
+
 
  
