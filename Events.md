@@ -2,7 +2,7 @@
 
 Events in domino-mvp are statically typed, which means an event is will defined using an interface, each event provide a statically will defined context, think of the context as the event data with a will defined structure, an event context can even provide an api to be called.
 
-Presenters can publish events and listen to events, an inactive presenter registering a listener for an event will be activated upon publishing of the event.
+Presenters can publish events and listen to events, only active presenters can listen for events.
 
 a domino-mvp event is an interface that extends `DominoEvent` with a generic type that extends `EventContext`
 
@@ -34,7 +34,7 @@ public interface LoginEventContext extends EventContext {
 
 this is a more interesting event that should be fired when the user logs in, the event context can provide the logged in user object as the event data.
 
-There is only one single Event that is predefined in domino-mvp, which is the `MainDominoEvent` and its context `MainEventContext`, the context does not provide any data or methods to call, but this event is fired right when the framework finish configuring all the modules and runs all the startup tasks. this event indicate the main event of the application.
+There is only one single Event that is predefined in domino-mvp, which is the `MainDominoEvent` and its context `ActivationEventContext`, this event is fired right when the framework finish configuring all the modules and runs all the startup tasks. this event indicate the main event of the application.
 
 #### Firing events
 
