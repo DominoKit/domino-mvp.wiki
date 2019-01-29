@@ -1,4 +1,29 @@
 ### Domino Application:
+
+> the snapshot repository should be added to the maven setting.xml file:
+
+```
+<repository>
+	<id>sonatype-snapshots-repo</id>
+	<url>https://oss.sonatype.org/content/repositories/snapshots</url>
+	<snapshots>
+		<enabled>true</enabled>
+		<updatePolicy>always</updatePolicy>
+		<checksumPolicy>fail</checksumPolicy>
+	</snapshots>
+</repository>
+<repository>
+	<id>vertispan-snapshots</id>
+	<name>Vertispan Snapshots</name>
+	<url>https://repo.vertispan.com/gwt-snapshot/</url>
+	<snapshots>
+		<enabled>true</enabled>
+		<updatePolicy>always</updatePolicy>
+		<checksumPolicy>fail</checksumPolicy>
+	</snapshots>
+</repository>
+```
+
 Use the following command to use domino-mvp archetype to create a new domino-mvp application
 
 ```shell
