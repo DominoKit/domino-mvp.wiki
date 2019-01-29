@@ -17,7 +17,7 @@ public interface PersonView extends ContentView{
 an implementation of this interface should be annotated with `@UiView` and specifying to what presenter it belongs. Sample : 
 
 ```java
-@UiView(presentable = PersonPresenter.class, proxy = true)
+@UiView(presentable = PersonProxy.class, proxy = true)
 public class PersonViewImpl implements PersonView {
 
     private HTMLDivElement root = div().asElement();
@@ -34,10 +34,10 @@ public class PersonViewImpl implements PersonView {
 }
 ```
 
-with this the framework will link this view with the right presenter, and when the present reveals it content, it will append to the dom what ever element is returned from the `getContent` method.
+with this the framework will link this view with the right presenter, and when the present reveals it content, it will append to the DOM what ever element is returned from the `getContent` method.
 
-> Notice if we are using `@PresenterProxy` annotation on the presenter then we need to link the view to the generated presenter not the annotated one, e.g :  `PersonPresenter_Proxy` or we can use the class annotated as `@PresenterProxy` but we specify in the view that this is a proxy in the `@UiView` annotation e.g use :
-`@UiView(presentable = PersonPresenter.class, proxy = true)`
+> Notice if we are using `@PresenterProxy` annotation on the presenter then we need to link the view to the generated presenter not the annotated one, e.g :  `PersonProxy_Presenter` or we can use the class annotated as `@PresenterProxy` but we specify in the view that this is a proxy in the `@UiView` annotation e.g use :
+`@UiView(presentable = PersonProxy.class, proxy = true)`
 
 inside the presenter you always have access to the `view` field which is the view instance.
 
@@ -57,7 +57,7 @@ Presenter
 
 ```Java
 @PresenterProxy
-public class PersonPresenter extends ViewBaseClientPresenter<PersonView> implements PersonView.PersonUiHandlers {
+public class PersonProxy extends ViewBaseClientPresenter<PersonView> implements PersonView.PersonUiHandlers {
     @Override
     public void onDeletePerson(String name) {
         //the user interacted with the view to delete a person, do the actuall delete here.
@@ -79,7 +79,7 @@ public interface PersonView extends ContentView, HasUiHandlers<PersonView.Person
 View implementation
 
 ```java
-@UiView(presentable = PersonPresenter_Proxy.class)
+@UiView(presentable = PersonProxy_Presenter.class)
 public class PersonViewImpl implements PersonView {
 
     private HTMLDivElement root = div().asElement();
@@ -114,7 +114,7 @@ The `BaseElementView` is a generic abstract class that implements all this wirin
 in the `createRoot` you create and return the element that represent the root element of the view, in the `init` you receive the created element to initialize it with the desired content. the reset in the view remains the same. Sample
 
 ```java
-@UiView(presentable = SamplePresenter_Proxy.class)
+@UiView(presentable = SampleProxy_Presenter.class)
 public class PersonViewImpl extends BaseElementView<HTMLDivElement> implements PersonView {
 
 
@@ -158,6 +158,8 @@ Slots are names areas in the page, you can create a slot from any element in the
 
 meanwhile `Slot` is a raw interface the framework has some useful implementations, like `SingleElementSlot` and `AppendElementSlot` , the first is designed to allow one content to be added to the element wrapped in the slot, which means every time the content is updated the old content will be removed and the new content will be added.
 the other one will always append the new content to the wrapped content and will not remove the old content, the clearing of the old is left for the implementation of the view.
+
+There is one slot that is predefined by the framework named `document-body` which is the body element slot that accept a single element.
 
 Sample : 
 
