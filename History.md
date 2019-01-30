@@ -30,7 +30,7 @@ to get the current url token use `history().currentToken()`, every time this met
 * `boolean hasQueryParameter(String name)` : returns true if there is a query name with the specified name.
 * `String getQueryParameter(String name)` : return the value of the specified query parametr.
 * `HistoryToken appendParameter(String name, String value)` : add a new query parameter.
-* `HistoryToken replaceParameter(String name, String replacementName, String replacementValue)` : replace a query parameter value with a new one.
+* `HistoryToken replaceParameter(String name, String replacementName, String replacementValue)` : replace a query parameter with a new one.
 * `HistoryToken removeParameter(String name)` : removes a query parameter.
 * `HistoryToken replaceQuery(String newQuery)` : replace all query part with a new one.
 * `HistoryToken clearQuery()` : remove all query parameters.
