@@ -9,6 +9,7 @@
 * [[History]]
 * [[Store]]
 * [[Rest requests]]
+* [[Aggregators]]
 * [[Back-end]]
 * [[Handlers]]
 * [[Entry points]]
