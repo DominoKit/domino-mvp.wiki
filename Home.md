@@ -3,7 +3,7 @@
 <a title="Gitter" href=""><img src="https://badges.gitter.im/Join%20Chat.svg"></a>
 [![Build Status](https://travis-ci.org/GwtDomino/domino.svg?branch=master)](https://travis-ci.org/GwtDomino/domino)
 [![Codacy Badge](https://api.codacy.com/project/badge/Grade/5df3ae073cad41bfad99df6537bc17b6)](https://www.codacy.com/app/akabme/domino?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=GwtDomino/domino&amp;utm_campaign=Badge_Grade)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.progressoft.brix.domino/domino/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.progressoft.brix.domino/domino)
+[![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.dominokit.domino/domino/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.dominokit.domino/domino)
 
 Domino-mvp is a small, simple and a very lightweight framework for building both simple and complex applications using [GWT](http://www.gwtproject.org/), it introduce the concept of routing using both tokens and events, also allows the developers to write a modular application and shared components with any other domino application.
 
