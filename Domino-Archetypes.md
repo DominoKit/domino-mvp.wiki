@@ -30,7 +30,7 @@ Use the following command to use domino-mvp archetype to create a new domino-mvp
 mvn archetype:generate \
 -DarchetypeGroupId=org.dominokit.domino.archetypes \
 -DarchetypeArtifactId=domino-gwt-app-archetype \
--DarchetypeVersion=1.0-rc.3-SNAPSHOT
+-DarchetypeVersion=1.0-rc.4-SNAPSHOT
 ```
 the application will have 2 sub-modules :
 
@@ -62,7 +62,7 @@ Us the following command to create the module:
 mvn archetype:generate \
     -DarchetypeGroupId=org.dominokit.domino.archetypes \
     -DarchetypeArtifactId=domino-gwt-module-archetype \
-    -DarchetypeVersion=1.0-rc.3-SNAPSHOT \
+    -DarchetypeVersion=1.0-rc.4-SNAPSHOT \
     -DarchetypeParentGroupId={domino-mvp app group id} \
     -DarchetypeParentArtifactId={domino-mvp app artifact id} \
     -DarchetypeParentVersion=1.0-SNAPSHOT
@@ -81,7 +81,7 @@ use the following command to create the module
 mvn archetype:generate \
     -DarchetypeGroupId=org.dominokit.domino.archetypes \
     -DarchetypeArtifactId=domino-gwt-single-module-archetype \
-    -DarchetypeVersion=1.0-rc.3-SNAPSHOT \
+    -DarchetypeVersion=1.0-rc.4-SNAPSHOT \
     -DarchetypeParentGroupId={domino-mvp app group id} \
     -DarchetypeParentArtifactId={domino-mvp app artifact id} \
     -DarchetypeParentVersion=1.0-SNAPSHOT
