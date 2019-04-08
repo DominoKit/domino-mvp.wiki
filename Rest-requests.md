@@ -2,7 +2,7 @@
 
 Domino-mvp has a default built-in mechanism to make REST calls to the server, the utility is built based on both `domino-jackson` for serialization/de-serialization of requests and responses, and `domino-rest` for sending the requests to the server.
 
-domino-mvp provide a simple declarative way to define the server calls, you can create a service interface add some annotation and it will generate the calls for you, leaving to you the handling of success and failure of requests.
+domino-mvp provide a simple declarative way to define the server calls, you can create a service interface add `jax-rs` annotation and it will generate the calls for you, leaving to you the handling of success and failure of requests.
 
 Sample service :
 
@@ -10,20 +10,25 @@ Sample service :
 @RequestFactory
 public interface MoviesService {
 
-    @Path(value = "library/movies/:movieName", method = "GET")
-    Response<MovieResponse> getMovieByName(MovieRequest request);
+    @Path("library/movies/:movieName")
+    @GET
+    Response<MovieResponse> getMovieByName(String movieName);
 
-    @Path(value = "library/movies", method = "GET")
+    @Path("library/movies")
+    @GET
     Response<ArrayResponse<Movie>> listMovies();
 
-    @Path(value = "library/movies/:name", method = "PUT")
+    @Path("library/movies/:name")
+    @PUT
     Response<VoidResponse> updateMovie(Movie movie);
 }
 ```
 
 the interface is annotated with `@RequestFactory` this will cause the generation of a factory class to create new requests instance based on the interface methods annotated with `@Path`, the path annotation defines what resource this request should be calling on the server, so this is a mapping to the server endpoints.
 
-by default the request method is `POST` unless it is specified in the method parameter, the value can have variable parameters, and those will be substituted from the request being sent to the server, if the method allows sending a body to the server also the request will be serialized and sent to the server as a request body, otherwise it will only be used to replace the path variable parameters.
+by default the request method is `GET`, the path value can have variable parameters, and those will be substituted from the request being sent to the server, you also can use primitives and wrapper types as method parameters that can be substituted in the path , if the method allows sending a body to the server also the request will be serialized and sent to the server as a request body, otherwise it will only be used to replace the path variable parameters.
+
+You can define one method parameter to be the request body by annotation the parameter with `@RequestBody`, or annotating the request class itself with `@RequestBody` or `@JSONMapper`
 
 the result of any method annotated with the `@Path` should be of type `Response` with a generic type that implements the marker interface `ResponseBean`, while the request should always implement the marker interface `RequestBean`, but also can implement both if we want to use the same class as response and request. both request and response should be annotated with `@JSONMapper` to generate to serializer/deserializer for each.
 
