@@ -14,7 +14,7 @@ To create a presenter extend from `BaseClientPresenter` and add the `@Presenter`
 
 The only interesting super method in such a presenter is the `onActivated` method, presenters in domino-mvp are not singletons by default, and this method will be called after every time a presenter instance created.
 
-a presenter instance will be created on the when a routing happens to that presenter or when a presenter command is sent the designated presenter.
+a presenter instance will be created when a routing happens to that presenter or when a presenter command is sent the designated presenter.
 
 You can make a presenter more interesting by linking a presenter to a view, a sample presenter linked to a view should like this :
 
