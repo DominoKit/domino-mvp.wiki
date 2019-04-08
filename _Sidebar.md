@@ -11,7 +11,7 @@
 * [[Rest requests]]
 * [[Aggregators]]
 * [[Back-end]]
-* [[Handlers]]
+* [[Controllers]]
 * [[Entry points]]
 * [[Testing]]
 * [[Tutorial]]
