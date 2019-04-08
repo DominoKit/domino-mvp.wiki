@@ -30,7 +30,7 @@ by default the request method is `GET`, the path value can have variable paramet
 
 You can define one method parameter to be the request body by annotation the parameter with `@RequestBody`, or annotating the request class itself with `@RequestBody` or `@JSONMapper`
 
-the result of any method annotated with the `@Path` should be of type `Response` with a generic type that implements the marker interface `ResponseBean`, while the request should always implement the marker interface `RequestBean`, but also can implement both if we want to use the same class as response and request. both request and response should be annotated with `@JSONMapper` to generate to serializer/deserializer for each.
+the return type of any method annotated with the `@Path` should be of type `Response` with a generic type. both request and response can be annotated with `@JSONMapper` to generate to serializer/deserializer for each. or we can define custom serialisers/deserialsers using the `@Writer`/`@Reader` annotation.
 
 you can always leave the interface method parameters empty and the framework will by default use a predefined `VoidRequest` instance.
 
@@ -39,14 +39,13 @@ defining the response as a generic type of `ArrayResponse` will expect the resul
 When you dont expect a body in the response you can define the response of type `VoidReponse`.
 
 
-
 Sample request and response : 
 
 **Request**
 
 ```java
 @JSONMapper
-public class MovieRequest implements RequestBean {
+public class MovieRequest {
 
     private String movieName;
 
@@ -71,7 +70,7 @@ public class MovieRequest implements RequestBean {
 
 ```java
 @JSONMapper
-public class Movie implements ResponseBean, RequestBean {
+public class Movie {
 
     private String name;
     private int rating;
@@ -115,7 +114,7 @@ public class Movie implements ResponseBean, RequestBean {
 
 #### Using the servicename 
 
-The generated factory class will have the interface name followed by `Factory` so for the sample above it will be `MoviesServiceFactory`, we will get and instance from this factory and use it to call our service.
+The generated factory class will have the interface name followed by `Factory` so for the sample above it will be `MoviesServiceFactory`, we will get an instance from this factory and use it to call our service.
 
 Sample : 
 
@@ -144,13 +143,16 @@ You can specify a root path for your services using the request factory annotati
 @RequestFactory(serviceRoot = "library/")
 public interface MoviesService {
 
-    @Path(value = "movies/:movieName", method = "GET")
-    Response<Movie> getMovieByName(MovieRequest request);
+    @Path("movies/:movieName")
+    @GET
+    Response<Movie> getMovieByName(String movieName);
 
-    @Path(value = "movies", method = "GET")
+    @Path("movies")
+    @GET
     Response<ArrayResponse<Movie>> listMovies();
 
-    @Path(value = "movies/:name", method = "PUT")
+    @Path(value = "movies/:name")
+    @PUT
     Response<VoidResponse> updateMovie(Movie movie);
 }
 ```
@@ -168,6 +170,6 @@ ClientApp.make().dominoOptions()
         .serviceRoot(() -> "http://localhost:9090/cinema/"));
 ```
 
-you can add this in a startup task and must be executed before making any request. then when we do our requests they paths of the requests will be matched with using the path matchers and the first matching service root will be used to execute the request, if no service root matches the request path it will fallback to the default behavior and use the `service` root.
+you can add this in a startup task and must be executed before making any request. then when we do our requests and the paths of the requests will be matched using the path matchers and the first matching service root will be used to execute the request, if no service root matches the request path it will fallback to the default behavior and use the `service` root.
 
 you can add as many dynamic service roots as needed.
