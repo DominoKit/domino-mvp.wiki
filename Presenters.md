@@ -40,7 +40,7 @@ Now in addition to the `onActivated` super method we have few more :
  
 #### Presenter command
 
-Since manually creating and instance of a presenter using the `new` keyword will not initialize the presenter properly, and will not inject the view into the presenter we need a way to obtain and instance of a presenter to call any of its public API, presenter commands does this, each presenter comes associated with a presenter command, a presenter command will be auto generated and will have the name that is same as the presenter with the `Command` postfix, sending a command to a non-singleton presenter will always create a new instance of that presenter.
+Since manually creating an instance of a presenter using the `new` keyword will not initialize the presenter properly, and will not inject the view into the presenter we need a way to obtain an instance of a presenter to call any of its public API, presenter commands does this, each presenter comes associated with a presenter command, a presenter command will be auto generated and will have the name that is same as the presenter with the `Command` postfix, sending a command to a non-singleton presenter will always create a new instance of that presenter.
 
 example
 
@@ -90,7 +90,7 @@ this looks like a normal presenter, which is true. the generated presenter will 
 public class SampleProxy_Presenter extends SampleProxy {
 }
 ```
-lets spice the things a little 
+lets spice things a little bit using some annotations :
 
 
 ##### @OnInit
@@ -132,7 +132,7 @@ the `onActivated` now is implemented and calls both annotated methods in the ord
 
 ##### @OnReveal , @OnRemove
 
-these tow annotations allows you any number of methods to be called by the `revealHandler`/`removeHandler`, sample : 
+these tow annotations allows you to add any number of methods to be called by the `revealHandler`/`removeHandler`, sample : 
 
 ```java
 @PresenterProxy
@@ -216,7 +216,7 @@ Notice how the annotation is being copied to the generated class to be picked up
 
 ### Routing presenters
 
-By default in domino-mvp you can activate presenters by firing/listing on domino-events, using presenters commands, or registering a listener for the url changes in a startup task, but with the presenter proxy you dont need to write this routing code, instead you can use the declarative annotations : 
+By default in domino-mvp you can activate presenters by firing/listning on domino-events, using presenters commands, or registering a listener for the url changes in a startup task, but with the presenter proxy you dont need to write this routing code, instead you can use the declarative annotations : 
 
 #### @AutoRoute
 
@@ -282,19 +282,6 @@ the generated code will be :
 
 ```java
 @StartupTask
-public class SampleProxy_PresenterHistoryListenerTask implements ClientStartupTask {
-  @Override
-  public void execute() {
-    ClientApp.make().getHistory().listen(TokenFilter.exactMatch("watch-list/movies"), state -> {
-       new SampleProxy_PresenterCommand().onPresenterReady(presenter -> {
-        presenter.doFoo();
-        presenter.doBar();
-      } ).send();
-    } );
-  }
-}
-
-@StartupTask
 public class SampleProxy_PresenterHistoryListenerTask extends BaseRoutingStartupTask {
   public SampleProxy_PresenterHistoryListenerTask() {
     super(Arrays.asList(new DefaultEventAggregator()));
@@ -322,7 +309,7 @@ the methods will be called when ever the routing happens in the order of deceler
 
 > Annotated methods in super classes will be also included.
 
-#### @FilterToken
+#### @RoutingTokenFilter
 
 by default all routing happens with exact match of token, but this can be customized using this annotation on a `static` method that returns a different TokenFilter, this needs to be static since it will be called before the presenter is actually activated or created. Sample : 
 
@@ -330,7 +317,7 @@ by default all routing happens with exact match of token, but this can be custom
 @PresenterProxy
 @AutoRoute(token="watch-list/movies")
 public class SampleProxy extends ViewBaseClientPresenter<ViewInterface> {
-    @FilterToken
+    @RoutingTokenFilter
     public static TokenFilter filter(String token){
         return TokenFilter.startsWith(token);
     }
@@ -349,6 +336,9 @@ the generated startup task will have the following method :
 notice how the `exactMatch` now is changed to a call to the annotated method that returns a `startWith`
 
 > the processor will recursively look for a static method annotated as `@FilterToken` starting from the class annotated with `@PresenterProxy` down into the super classes until it find the first match.
+
+#### @StartupTokenFilter
+This is just like the RoutingTokenFilter but will be only applied when we use a direct link to open the application or refresh the page.
 
 ##### Passing path parameters
 
@@ -421,7 +411,7 @@ The routing we did before did not attempt to reveal the presenter view content i
 
 the `reveal` method will reveal the view in the slot defined by the `revealSlot` method, while `revealInSlot` will allow you to dynamically pick the slot in which the view will be revealed.
 
-we can enable auto revealing the view in a declarative way.
+we can enable auto revealing of a view in a declarative way.
 
 #### @AutoRveal
 
@@ -449,9 +439,9 @@ protected void onStateReady(DominoHistory.State state) {
 
 notice the call to the reveal method of the presenter.
 
-#### @OnBeforeReveal
+#### @RevealCondition
 
-Sometimes we need some control over the auto reveal, this is what the `@OnBeforeReveal` annotation is used for, when this annotation is added on a method that returns a `boolean` it will be evaluated before revealing the view if it returns `true` the reveal will happens, otherwise the view will not be revealed. Sample
+Sometimes we need some control over the auto reveal, this is what the `@RevealCondition` annotation is used for, when this annotation is added on a method that returns a `boolean` it will be evaluated before revealing the view if it returns `true` the reveal will happens, otherwise the view will not be revealed. Sample
 
 ```java
 @PresenterProxy
@@ -460,7 +450,7 @@ Sometimes we need some control over the auto reveal, this is what the `@OnBefore
 @Slot("content")
 public class SampleProxy extends ViewBaseClientPresenter<ViewInterface> {
 
-    @OnBeforeReveal
+    @RevealCondition
     public boolean validateOnReveal(){
         // true  : will reveal the view.
         // false : view will not be automatically revealed
@@ -468,6 +458,12 @@ public class SampleProxy extends ViewBaseClientPresenter<ViewInterface> {
     }
 }
 ```
+
+#### OnBeforeReveal
+Use this annotation on a method to be called right before the view is revealed.
+
+#### @PostConstruct
+Use this annotation on any method to be called right after the creation of the presenter and the view but before any reveal or activation events.
 
 #### @OnStateChange
 
