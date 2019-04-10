@@ -203,5 +203,33 @@ we can for example write a test like this
         Assert.assertNotNull(presenterSpy.getView());
     }
 ```
+#### Async testing
+
+While building web application we most likely will use some async calls in the code, but this introduce some complexity in the tests, for that domino-mvp tries to simplify this using what vertx offers in regards of async testing.
+
+For example if you want to test a method in your presenter that is making a rest request, if you try to test it normally then the test execution will be completed before the response returns from the server, so you will have two options, first one is to use a sleep for n seconds till the response is returned or to make your test async and complete it right after the response is returned.
+
+Using vertx we can run the test with a vertx test rule, which allow us to create an `Async` instance that will block the test until we call `async.complete()` 
+
+to use this you can define a test rule in the test class like this
+
+```java
+@Rule
+RunTestOnContext vertxRule = new RunTestOnContext();
+```
+
+then you can write a test like this
+```java
+    @Test
+    public void testAsyncCall(TestContext testContext){
+        Async async = testContext.async();
+        presenterSpy.doSomeAsyncCall(()->{
+            async.complete();
+        });
+    }
+```
+
+fortunately if you are using the rest mechanism in domino-mvp to do rest request you wont need this since the waiting for the response is handled by default from the DominoTestClient.
+
 
 
