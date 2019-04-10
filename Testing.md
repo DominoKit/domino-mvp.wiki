@@ -154,5 +154,54 @@ public void when_token_sample_presented_then_sample_presenter_should_be_activate
 
 While testing presenter we may not need to worry about how things render on the dom, so we can skip view implementation testing and fake our views, we also know that by default the front-end module has no dependency on the front-end-ui modules, so in a multi module we dont even have the view implementation.
 
-In the same way we replaced a presenter with a presenter spy we can replace a view with a fake view, and since we made our test as domino-mvp module then we can just create a class in the test that implements the view interface and add the `@UiView` on it, then we 
+In the same way we replaced a presenter with a presenter spy we can replace a view with a fake view, and since we made our test as domino-mvp module then we can just create a class in the test that implements the view interface and add the `@UiView` on it, also we need to make the fake view extends the `FakeView` class which will create a fake root element for testing.
+
+Sample fake view
+
+```java
+@UiView(presentable= SampleProxy.class)
+public class FakeSampleView extends FakeView implements SampleView {
+
+    private FakeElement root;
+
+    @Override
+    protected void init(FakeElement root) {
+        this.root = root;
+    }
+}
+```
+Views by default will follow the life cycle of a presenter, so we can create new instance of the view directly but we need to obtain the instance from the presenter, we can achieve this using the presenter spy as we expose the view using a getter method that casts the view to our fake view implementation.
+
+the spy could look like this :
+```java
+public class SamplePresenterSpy extends SampleProxy_Presenter {
+
+    private boolean onSampleRevealedCalled = false;
+
+    @Override
+    public void onSampleRevealed() {
+        super.onSampleRevealed();
+        this.onSampleRevealedCalled = true;
+    }
+
+    public boolean isOnSampleRevealedCalled() {
+        return onSampleRevealedCalled;
+    }
+
+    public FakeSampleView getView() {
+        return (FakeSampleView) view;
+    }
+}
+```
+we can for example write a test like this
+```java
+    @Test
+    public void when_token_sample_presented_then_sample_presenter_should_be_activated(){
+        clientContext.history().fireState("sample");
+        Assert.assertTrue(presenterSpy.isActivated());
+        Assert.assertTrue(presenterSpy.isOnSampleRevealedCalled());
+        Assert.assertNotNull(presenterSpy.getView());
+    }
+```
+
 
