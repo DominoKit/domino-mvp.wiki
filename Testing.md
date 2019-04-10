@@ -231,5 +231,18 @@ then you can write a test like this
 
 fortunately if you are using the rest mechanism in domino-mvp to do rest request you wont need this since the waiting for the response is handled by default from the DominoTestClient.
 
+#### Testing rest requests
+
+If you are using the default vertx backend of a domino-mvp application, then when you run a test you will be actually running an actual http server, which you wont need to fake your rest requests, but you will need to add backend modules that has the rest end points as a test dependency to your frontend module being tested, otherwise domino-mvp still allows you to fake the requests like the following:
+
+```java
+    @Test
+    public void testAsyncCall(TestContext testContext){
+        clientContext.forRequest(SampleServiceFactory.SampleService_request.class.getName())
+                .returnResponse(new SampleResponse());
+
+        //now when such request is sent it will be faked
+    }
+```
 
 
