@@ -152,6 +152,7 @@ public void when_token_sample_presented_then_sample_presenter_should_be_activate
 ```
 #### Faking views
 
-While testing presenter we may not need to worry about how things render on the dom, so we can skip view implementation testing and fake our views, we also know that by default the front-end module has no dependency on the front-end-ui modules, so in a multi module we dont even have the view implementation 
+While testing presenter we may not need to worry about how things render on the dom, so we can skip view implementation testing and fake our views, we also know that by default the front-end module has no dependency on the front-end-ui modules, so in a multi module we dont even have the view implementation.
 
+In the same way we replaced a presenter with a presenter spy we can replace a view with a fake view, and since we made our test as domino-mvp module then we can just create a class in the test that implements the view interface and add the `@UiView` on it, then we 
 
