@@ -17,7 +17,7 @@ public interface PersonView extends ContentView{
 an implementation of this interface should be annotated with `@UiView` and specifying to what presenter it belongs. Sample : 
 
 ```java
-@UiView(presentable = PersonProxy.class, proxy = true)
+@UiView(presentable = PersonProxy.class)
 public class PersonViewImpl implements PersonView {
 
     private HTMLDivElement root = div().asElement();
@@ -36,14 +36,11 @@ public class PersonViewImpl implements PersonView {
 
 with this the framework will link this view with the right presenter, and when the present reveals it content, it will append to the DOM what ever element is returned from the `getContent` method.
 
-> Notice if we are using `@PresenterProxy` annotation on the presenter then we need to link the view to the generated presenter not the annotated one, e.g :  `PersonProxy_Presenter` or we can use the class annotated as `@PresenterProxy` but we specify in the view that this is a proxy in the `@UiView` annotation e.g use :
-`@UiView(presentable = PersonProxy.class, proxy = true)`
-
 inside the presenter you always have access to the `view` field which is the view instance.
 
 #### UI handlers
 
-The view interface is how presenters interact with presenters without having access to its implementation, we need the same thing for views to interact with presenters, this is what we call UI handlers.
+The view interface is how presenter interact with view without having access to its implementation, we need the same thing for views to interact with presenters, this is what we call UI handlers.
 
 the `UiHandlers` is a marker interface, to implement UI handlers create an interface that extends the `UiHandlers` interface and add what ever methods in it. then make your view interface extends the interface `HasUiHandlers` passing your created UiHandlers interface as a generic type, this will add the method `setUihandlers` to your view.
 
