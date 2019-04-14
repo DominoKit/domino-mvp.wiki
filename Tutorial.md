@@ -61,7 +61,7 @@ in this screen we will simply add a new expenses record, by filling in the amoun
 
 In this part we will create a new domino-mvp application and confirm it compile and runs successfully.
 
-#### Steps 
+##### Steps 
 
 * In a folder of your choice execute the following command to generate a project from the domino-mvp archetype
 ```
