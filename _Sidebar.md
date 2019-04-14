@@ -15,4 +15,9 @@
 * [[Entry points]]
 * [[Testing]]
 * [[Tutorial]]
+  * [[Layout]]
+  * [[Income]]
+  * [[Budget]]
+  * [[Expenses]]
+ 
 
