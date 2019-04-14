@@ -278,6 +278,8 @@ public class LayoutProxy extends ViewBaseClientPresenter<LayoutView> implements 
 
 With this we have completed the implementation of the layout.
 
+***
+
 Next : 
 
 * [[Income]]
