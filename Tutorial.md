@@ -368,12 +368,6 @@ public class LayoutProxy extends ViewBaseClientPresenter<LayoutView> implements 
 
 * If the app is still running, refresh the page and you should see the menu, click on the menu items and check the change in the url.
 
-![menu](https://i.imgur.com/ytieXIy.png)
+![menu](https://i.imgur.com/rsJyX6n.png)
 
-
-
-
-
-
-
-
+With this we have completed the implementation of the layout.
