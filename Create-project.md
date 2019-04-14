@@ -32,3 +32,7 @@ mvn archetype:generate \
 > if intellij asks for an sdk to be set-up please setup java 1.8 sdk and make sure to re-execute the development run action.
 
 With this now you have a domino-mvp application ready for development and you can run/stop it directly from your intellij IDE.
+
+***
+Next : 
+*[[Layout]]
