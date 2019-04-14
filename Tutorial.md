@@ -55,6 +55,8 @@ in this screen we will simply add a new expenses record, by filling in the amoun
 
 ### The source code for this tutorial will be available as a github repository.
 
+***
+
 Next : 
 
 * [[Create-project]]
