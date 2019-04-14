@@ -15,6 +15,7 @@
 * [[Entry points]]
 * [[Testing]]
 * [[Tutorial]]
+  * [[Create-project]]
   * [[Layout]]
   * [[Income]]
   * [[Budget]]
