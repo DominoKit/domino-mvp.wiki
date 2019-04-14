@@ -59,7 +59,7 @@ in this screen we will simply add a new expenses record, by filling in the amoun
 
 Next : 
 
-* [[Create-project]]
+* [[Create project]]
 
 
 
