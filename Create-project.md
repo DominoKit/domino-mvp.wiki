@@ -35,4 +35,4 @@ With this now you have a domino-mvp application ready for development and you ca
 
 ***
 Next : 
-*[[Layout]]
+* [[Layout]]
