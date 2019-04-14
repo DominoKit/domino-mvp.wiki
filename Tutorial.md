@@ -101,6 +101,14 @@ another thing we need to know is that the layout defines the center area to disp
 
 The left side menu will do one job, which is to change the browser url to point to the desired screen. and finally this layout is quit simple and we dont have any logic that we need to execute on the server and so we will use the single module archetype for this module.
 
+##### Steps
+
+The project contains tow shell files that can be used to quickly create a module, they save you the effort to copy paste or type the group-id , artifact id or version and many other parameters.
+
+> if the commands are not executable please use `chmod 777 ` followed by command file name to give it execute permissions.
+
+* in the root folder of the project execute the following command `./single-module.sh layout` , answer any question with its default value.
+this will create a new module for you, the new module contains generated classes out of the box. we will clean it up a bit now.
 
 
 
