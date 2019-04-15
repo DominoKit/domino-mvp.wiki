@@ -380,3 +380,4 @@ public class IncomeResource {
 
 ![new-income-form](https://i.imgur.com/h0ukfI0.png)
 
+try to add a new income, also try the cancel button.
