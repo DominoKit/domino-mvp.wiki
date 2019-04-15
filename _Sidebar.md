@@ -19,6 +19,7 @@
   * [[Layout]]
   * [[Income]]
     * [[New income]]
+    * [[Edit deductions]]
   * [[Budget]]
   * [[Expenses]]
  
