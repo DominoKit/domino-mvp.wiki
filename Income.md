@@ -256,3 +256,98 @@ public class IncomeViewImpl extends BaseElementView<HTMLDivElement> implements I
         </dependency>
 ```
 
+* Rebuild the module, then run the application, and open the application in the browser, you should see something like this
+![income-list](https://i.imgur.com/MA7V1uB.png)
+
+Next we are going to implement the endpoint to list the incomes, we will create a very simple repository using a HashMap initialized with few records, and will expose it using a REST endpoint, we will call this endpoint to populate the incomes table with data.
+
+* In the `income-backend` module create a repository class like the following : 
+
+```java
+public class IncomeMapRepository {
+
+    public static final IncomeMapRepository INSTANCE = new IncomeMapRepository();
+    private static final Map<String, Income> incomesMap = new HashMap<>();
+
+    static {
+        Income income1 = new Income("Salary", BigDecimal.valueOf(1000), 0.2f, new ArrayList<>(), Schecule.monthly);
+        incomesMap.put(income1.getTitle(), income1);
+
+        Income income2 = new Income("Shop", BigDecimal.valueOf(500), 0.1f, new ArrayList<>(), Schecule.weekly);
+        incomesMap.put(income2.getTitle(), income2);
+    }
+
+    private IncomeMapRepository() {
+    }
+
+    public List<Income> listAll() {
+        return new ArrayList<>(incomesMap.values());
+    }
+}
+```
+
+* Also in the `income-backend` module edit the `IncomeResource` class to add a `GET` method that lists all the incomes, like the following : 
+
+```java
+@Path("/service")
+public class IncomeResource {
+
+    @Path("income")
+    @GET
+    @Produces({MediaType.APPLICATION_JSON})
+    public List<Income> loadIncomes() {
+        return IncomeMapRepository.INSTANCE.listAll();
+    }
+}
+
+> Notice that the controller or resource uses the `/service` as the a service, this is the default in domino-mvp, but it can be overriden.
+
+* In `income-frontend` module edit the `IncomeService` interface and add a `GET` method to retrieve all incomes, like this : 
+
+```java
+@RequestFactory
+public interface IncomeService {
+
+    @Path("income")
+    @GET
+    Response<ArrayResponse<Income>> loadIncomes();
+}
+```
+> Sometime you might notice that intellij is show a compilation error for some classes that are supposed to be generated, in this case make sure the generated-sources is included in the project sources, and to generate a single class after modifying some source use ctrl+f9
+
+* In the `IncomeView` interface add a new method to set the incomes : 
+
+```java
+void setIncomes(List<Income> incomes);
+```
+
+*  Implement `setIncomes` in `IncomeViewImpl` : 
+```java
+    @Override
+    public void setIncomes(List<Income> incomes) {
+        dataStore.setData(incomes);
+        dataStore.load();
+    }
+```
+
+* In the `IncomeProxy` add a method to load the items from the server, and annotate it with `OnReveal`, the method will be called when we reveal the income view. like the following : 
+
+```java
+    @OnReveal
+    public void loadIncomes() {
+        IncomeServiceFactory.INSTANCE
+                .loadIncomes()
+                .onSuccess(response -> {
+                    List<Income> incomes = response.asList();
+                    view.setIncomes(incomes);
+                })
+                .onFailed(failedResponse -> {
+                    LOGGER.error("Failed to load incomes", failedResponse.getThrowable());
+                })
+                .send();
+    }
+```
+
+* Once done, rebuild and re-run the application, visit the income page, it should now look like this : 
+
+![income-list2](https://i.imgur.com/dbFK83D.png)
