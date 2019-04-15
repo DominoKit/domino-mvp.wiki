@@ -163,6 +163,7 @@ public interface NewIncomeView extends ContentView, HasUiHandlers<NewIncomeView.
 
     interface NewIncomeUiHandlers extends UiHandlers{
         void onSaveIncome();
+        void onCancel();
     }
 }
 ```
@@ -226,6 +227,10 @@ public class NewIncomeViewImpl extends BaseElementView<HTMLDivElement> implement
                                 .appendChild(Button.createPrimary(Icons.ALL.save())
                                         .setContent("Save")
                                         .addClickListener(evt -> uiHandlers.onSaveIncome()))
+                                .appendChild(Button.create(Icons.ALL.cancel())
+                                        .linkify()
+                                        .setContent("Cancel")
+                                        .addClickListener(evt -> uiHandlers.onCancel()))
                         )
 
                         .appendChild(Row.create()
@@ -300,6 +305,11 @@ public class NewIncomeProxy extends ViewBaseClientPresenter<NewIncomeView> imple
             Income income = view.save();
         }
     }
+
+    @Override
+    public void onCancel() {
+        history().fireState("income");
+    }
 }
 ```
 
@@ -366,7 +376,7 @@ public class IncomeResource {
     }
 ```
 
-
-
 * Rebuild the module and re-run the application, open the application in the browser and click the new income button, you should see the following form
+
+![new-income-form](https://i.imgur.com/h0ukfI0.png)
 
