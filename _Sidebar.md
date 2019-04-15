@@ -18,6 +18,7 @@
   * [[Create project]]
   * [[Layout]]
   * [[Income]]
+    * [[New income]]
   * [[Budget]]
   * [[Expenses]]
  
