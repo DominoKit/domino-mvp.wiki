@@ -309,3 +309,5 @@ public class NewIncomeProxy extends ViewBaseClientPresenter<NewIncomeView> imple
     }
 }
 ``` 
+
+With this we complete the implementation of adding deductions while creating a new income.
