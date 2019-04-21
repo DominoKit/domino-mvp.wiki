@@ -209,13 +209,12 @@ While building web application we most likely will use some async calls in the c
 
 For example if you want to test a method in your presenter that is making a rest request, if you try to test it normally then the test execution will be completed before the response returns from the server, so you will have two options, first one is to use a sleep for n seconds till the response is returned or to make your test async and complete it right after the response is returned.
 
-Using vertx we can run the test with a vertx test rule, which allow us to create an `Async` instance that will block the test until we call `async.complete()` 
+Using vertx we can run the test with a VertxTestRunner, which allow us to create an `Async` instance that will block the test until we call `async.complete()` 
 
 to use this you can define a test rule in the test class like this
 
 ```java
-@Rule
-RunTestOnContext vertxRule = new RunTestOnContext();
+@RunWith(VertxTestRunner.class)
 ```
 
 then you can write a test like this
@@ -244,5 +243,77 @@ If you are using the default vertx backend of a domino-mvp application, then whe
         //now when such request is sent it will be faked
     }
 ```
+
+### The declarative way
+
+We also can use declarative test configuration to make writing tests easier with domino-mvp, domino-mvp has a set of annotations for testing that allow us to easily configure a test class and bind presenters spies and fake views.
+
+In order to use the declarative test configuration we should use the `DominoTestRunner` and our tests should extends `DominoTestCase`, the `DominoTestRunner` extends `VertxTestRunner` to enable async testing without too much effort.
+
+Also in order to auto bind presenters spies and fake views we need to annotate the class with `TestConfig` in which we will list all production modules, when we add this annotation if the test class is already annotated as `ClientModule` it will be auto added to the modules list and no need to define it in the `TestConfig` annotation, if we have other test modules we can include optionally include them by name using `TestModules` annotation.
+
+In order to bind a presenter spy in the test we can use `@PresenterSpy` annotation specifying The presenter or presenter proxy that should be replaced, for the fake view we use `@FakeView` and also specify the presenter or presenter proxy of the view to be replaced.
+
+To execute some code before the client is started we use `@OnBeforeClientStart` on a public method, the method can have no parameters, or can have one or both of `ClientContext` from domino and `TestContext` from vertx.
+
+We can use the same to execute code after the test client is started using `@OnClientStarted`.
+
+Another nice option is that with declarative test we can control when the test client should start for individual tests, the default will auto start the test client for all tests unless specified not to do so for a specific test, for this we use `@AutoStart` passing a boolean value, also using this annotation we can specify what config file to be used for the test, by default will use `config.json`.
+
+if we want to start a server with the tests we can use `@StartServer` passing boolean value.
+
+Sample Test class : 
+
+```java
+@RunWith(DominoTestRunner.class)
+@ClientModule(name = "TestDemo")
+@TestConfig(modules = {DemoModuleConfiguration.class})
+public class DemoClientModuleTest extends DominoTestCase {
+
+    @PresenterSpy(DemoProxy.class)
+    DemoPresenterSpy presenterSpy;
+
+    @FakeView(DemoProxy.class)
+    FakeDemoView fakeView;
+
+    public DemoClientModuleTest() {
+        super(new DemoClientModuleTest_Config());
+    }
+
+    @OnBeforeClientStart
+    public void mockRequest(ClientContext clientContext) {
+        clientContext.forRequest(DemoServiceFactory.DemoService_request.class)
+                .returnResponse(new DemoResponse("Server message"));
+    }
+
+    @OnClientStarted
+    public void doSomeThingAfterStartup(ClientContext clientContext, TestContext testContext) {
+        //do something here
+    }
+
+    @Test
+    public void givenDemoModule_whenRoutingToDemo_thenShouldDemoProxy_PresenterShouldBeActivated() {
+        clientContext.history().fireState("demo");
+        assertThat(presenterSpy.isActivated()).isTrue();
+    }
+
+    @Test
+    @StartServer(true)
+    public void givenDemoClientModule_whenDemoServerRequestIsSent_thenServerMessageShouldBeReceived(TestContext testContext) {
+        testClient.start(() -> {
+            DemoServiceFactory.INSTANCE.request(new DemoRequest("client message"))
+                    .onSuccess(response -> assertThat(response.getServerMessage()).isEqualTo("Server message"))
+                    .onFailed(failedResponse -> fail(failedResponse.getThrowable().getMessage()))
+                    .send();
+        });
+    }
+}
+```
+
+
+
+ 
+
+
 
 
