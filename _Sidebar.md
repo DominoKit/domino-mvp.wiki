@@ -20,6 +20,7 @@
   * [[Income]]
     * [[New income]]
     * [[Income deductions]]
+    * [[Open existing income]]
   * [[Budget]]
   * [[Expenses]]
  
