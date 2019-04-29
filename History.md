@@ -13,6 +13,7 @@ to get the current url token use `history().currentToken()`, every time this met
 * `HistoryToken replacePath(String path, String replacement)` : replace a specific path with a new one.
 * `HistoryToken replaceAllPaths(String newPath)` : replace all paths with a new path.
 * `HistoryToken removePath(String path)` : removes a specific path from the token.
+* `HistoryToken removeLastPath(String path)` : removes the last path part from the token.
 * `HistoryToken replaceLastPath(String replacement)` : replace the last path in token with a new path.
 * `HistoryToken clearPaths()` : remove all paths from the token.
 * `boolean fragmentsStartsWith(String fragment)` : return true if the part after the `#` starts with the fragment.
