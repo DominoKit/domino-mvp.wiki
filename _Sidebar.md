@@ -1,7 +1,7 @@
 **Have a look!**
 
 * [[Home]]
-* [[Domino Archetypes]]
+* [[Creating a project]]
 * [[Startup tasks]]
 * [[Presenters]]
 * [[Events]]
