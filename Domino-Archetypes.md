@@ -1,37 +1,13 @@
 ### Domino Application:
 
-> the snapshot repository should be added to the maven setting.xml file:
+The easiest way to create a domino-mvp application is to use the [domino-cli](https://github.com/DominoKit/domino-cli) tool.
 
-```
-<repository>
-	<id>sonatype-snapshots-repo</id>
-	<url>https://oss.sonatype.org/content/repositories/snapshots</url>
-	<snapshots>
-		<enabled>true</enabled>
-		<updatePolicy>always</updatePolicy>
-		<checksumPolicy>fail</checksumPolicy>
-	</snapshots>
-</repository>
-<repository>
-	<id>vertispan-snapshots</id>
-	<name>Vertispan Snapshots</name>
-	<url>https://repo.vertispan.com/gwt-snapshot/</url>
-	<snapshots>
-		<enabled>true</enabled>
-		<updatePolicy>always</updatePolicy>
-		<checksumPolicy>fail</checksumPolicy>
-	</snapshots>
-</repository>
-```
+Visit the cli tool [releases page](https://github.com/DominoKit/domino-cli/releases) and download the package for your operating system and environment and then execute the following command
 
-Use the following command to use domino-mvp archetype to create a new domino-mvp application
+`dominokit gen app -t mvp -n [the artifactId] -g [the groupId]`
 
-```shell
-mvn archetype:generate \
--DarchetypeGroupId=org.dominokit.domino.archetypes \
--DarchetypeArtifactId=domino-gwt-app-archetype \
--DarchetypeVersion=1.0-rc.4-SNAPSHOT
-```
+now this will generate a maven domino-mvp application that you can load into your IDE
+
 the application will have 2 sub-modules :
 
  {appname}-frondend : this is the client side of the application
@@ -40,52 +16,33 @@ the application will have 2 sub-modules :
 
 ### Domino Module:
 
-#### For creating a domino-mvp module inside a domino-mvp application, you have 2 options:
+#### For creating a domino-mvp module inside a domino-mvp application, you will also use the cli
 
-## * Option 1
-#### Creating a multi-module domino-mvp module
-Using this option you will create a module that also has 4 sub-modules, this is a good option if you are familiar with multi module project and likes the separation of concerns, and would love to test your logic and UI separately.
+in the project root folder execute the following commnad to create a domino-mvp :
 
-{module-name}-forntend : Holds the front-end logic
+- For a domino-mvp module with the 4 sub-moudles :
 
-{module-name}-frontend-ui : Holds UI logic
+    `dominokit gen module -n [the module artifactId] -sp [the moudle sub-package]`
 
-{module-name}-shared : Holds shared classes,other modules can safely depends on this module.
+    Using this option you will create a module that also has 4 sub-modules, this is a good option if you are familiar with multi module project and likes the separation of concerns, and would love to test your logic and UI separately.
 
-{module-name}-backend : Holds the backend logic.
+    {module-name}-forntend : Holds the front-end logic
 
-none of the options is required, and you can build a module out of any subset of these 4 modules or more.
+    {module-name}-frontend-ui : Holds UI logic
 
-Us the following command to create the module:
+    {module-name}-shared : Holds shared classes,other modules can safely depends on this module.
 
-```shell
-mvn archetype:generate \
-    -DarchetypeGroupId=org.dominokit.domino.archetypes \
-    -DarchetypeArtifactId=domino-gwt-module-archetype \
-    -DarchetypeVersion=1.0-rc.4-SNAPSHOT \
-    -DarchetypeParentGroupId={domino-mvp app group id} \
-    -DarchetypeParentArtifactId={domino-mvp app artifact id} \
-    -DarchetypeParentVersion=1.0-SNAPSHOT
-```
-You will be asked to enter the `module` name pick a single word name starts with a capital letter, and for `subpackage` a single package name all small letter.
+    {module-name}-backend : Holds the backend logic.
 
-## * Option 2
-#### Creating a single-module domino-mvp module
+    none of the options is required, and you can build a module out of any subset of these 4 modules or more.
 
-with this option you will have frontend,ui,shared all in one module, there will not be a backend module.
-this option is good for simple modules.
+- For a domino-mvp module with the as a single maven moudle :
 
-use the following command to create the module
+    `dominokit gen module -s -n [the module artifactId] -sp [the moudle sub-package]`
 
-```shell
-mvn archetype:generate \
-    -DarchetypeGroupId=org.dominokit.domino.archetypes \
-    -DarchetypeArtifactId=domino-gwt-single-module-archetype \
-    -DarchetypeVersion=1.0-rc.4-SNAPSHOT \
-    -DarchetypeParentGroupId={domino-mvp app group id} \
-    -DarchetypeParentArtifactId={domino-mvp app artifact id} \
-    -DarchetypeParentVersion=1.0-SNAPSHOT
-```
+    with this option you will have frontend,ui,shared all in one module, there will not be a backend module.
+    this option is good for simple modules.
+
 
 # How to run
 
