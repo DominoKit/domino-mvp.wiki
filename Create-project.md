@@ -5,16 +5,8 @@ In this part we will create a new domino-mvp application and confirm it compile 
 
 ##### Steps 
 
-* In a folder of your choice execute the following command to generate a project from the domino-mvp archetype
-```
-mvn archetype:generate \
--DarchetypeGroupId=org.dominokit.domino.archetypes \
--DarchetypeArtifactId=domino-gwt-app-archetype \
--DarchetypeVersion=1.0-rc.4-SNAPSHOT
-```
-* When asked to input a group id fill the the following : `org.dominokit.tutorials`
-* For artifact id fill : `wallet`
-* Version leave as is : `1.0-SNAPSHOT`
+* Follow the steps from [Creating a project](https://github.com/DominoKit/domino-mvp/wiki/Creating-a-project) to create a new project 
+Use the name `wallet` and the groupId `org.dominokit.tutorials`
 
 * Once the command is completed a folder `wallet` will be created, cd into the folder `cd wallet`.
 * Run `mvn clean install` this should build the project for you.
