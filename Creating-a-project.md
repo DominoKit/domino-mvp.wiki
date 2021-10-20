@@ -8,11 +8,13 @@ Visit the CLI tool [releases page](https://github.com/DominoKit/domino-cli/relea
 
 now this will generate a maven domino-mvp application that you can load into your IDE
 
-the application will have 2 sub-modules :
+the application will have 2 main sub-modules and 1 optional api module:
 
 **{appname}-frondend** : this is the client-side of the application
 
 **{appname}-backend** : this is the server-side of the application is what generates the final artifact of the application.
+
+**{appname}-api : this is where you can write your rest endpoints for example and host your domain business logic.
 
 -------------------------------------------
 
