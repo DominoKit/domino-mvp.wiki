@@ -3,6 +3,8 @@
 * [[Home]]
 * [[Creating a project]]
 * [[Startup tasks]]
+  * [[Simple startup task]]
+  * [[Asynchronous startup task]]
 * [[Presenters]]
 * [[Events]]
 * [[Views]]
