@@ -26,3 +26,5 @@ public class SampleAsyncStartUpTask extends AsyncClientStartupTask<SomeObject> {
     }
 }
 ```
+  
+> For Async tasks you need to make sure to call the `complete` method or otherwise the application will be blocked and will not start.
