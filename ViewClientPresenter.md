@@ -1,3 +1,4 @@
+#### Viewable presenters
 
 Viewable presenters are those that are linked with a UI view, both the presenter and the view share the life-cycle, when a presenter is activated the view will be revealed and if the view is removed the presenter will be deactivated, we define such presenter bye extending from the `ViewBaseClientPresenter` and specify the view in the generic type.
 
