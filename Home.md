@@ -1,12 +1,13 @@
-## Welcome to ![logoimage](https://raw.githubusercontent.com/GwtDomino/domino/master/documents/projectavatar.png) Domino
+## ![Dominokit](https://raw.githubusercontent.com/DominoKit/domino-mvp/development/documents/logo-128.png)
+## Welcome to Domino-mvp from DominoKit
 
-<a title="Gitter" href=""><img src="https://badges.gitter.im/Join%20Chat.svg"></a>
-[![Build Status](https://travis-ci.org/DominoKit/domino-mvp.svg?branch=master)](https://travis-ci.org/DominoKit/domino-mvp)
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/5df3ae073cad41bfad99df6537bc17b6)](https://www.codacy.com/app/akabme/domino?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=GwtDomino/domino&amp;utm_campaign=Badge_Grade)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.dominokit.domino/domino/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.dominokit.domino/domino)
 
-Domino-mvp is a small, simple and a very lightweight framework for building both simple and complex applications using [GWT](http://www.gwtproject.org/), it introduce the concept of routing using both tokens and events, also allows the developers to write a modular application and shared components with any other domino application.
+<a title="Gitter" href="https://gitter.im/DominoKit/domino"><img src="https://badges.gitter.im/Join%20Chat.svg"></a>
+[![Development Build Status](https://github.com/DominoKit/domino-mvp/actions/workflows/deploy.yaml/badge.svg?branch=development)](https://github.com/DominoKit/domino-mvp/actions/workflows/deploy.yaml/badge.svg?branch=development)
+![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.dominokit/domino-mvp/badge.svg)
+![Sonatype Nexus (Snapshots)](https://img.shields.io/badge/Snapshot-HEAD--SNAPSHOT-orange)
+![GWT3/J2CL compatible](https://img.shields.io/badge/GWT3/J2CL-compatible-brightgreen.svg)
 
-Domino-mvp comes with the required testing framework and tools that enables the developer to start building his app using TDD approach with practices offering an easy and fast way to debug for both client and service side.
+Domino-mvp is simple and lightweight framework for building web applications in Java, the framework provides a large set of tool to help you build your next web application covering concepts like page life cycle, routing, events, start-up tasks, REST clients, manage async calls and testing.
 
-**We are still not done yet!** Domino-mvp comes with ready to use archetypes, one is for creating a domino-mvp application, and the other archetypes to create domino-mvp modules within the domino-mvp application.
+With Domino-mvp you will value the help type-safety provided by the language -Java- and will help you avoid writing boilerplate code by generating code for you.
