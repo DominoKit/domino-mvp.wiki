@@ -1,5 +1,3 @@
-## Getting started
-
 The easiest way to create a domino-mvp application is to use the [domino-cli](https://github.com/DominoKit/domino-cli), Visit the CLI tool [releases page](https://github.com/DominoKit/domino-cli/releases) and download the package for your operating system and environment.
 
 The prerequisites for working with Domino-mvp are `Maven` and `Java 8 or 11` once you have them installed in your system you can creat Domino-mvp project following the steps below :
