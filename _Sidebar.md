@@ -29,7 +29,7 @@
     * [[Create project]]
     * [[The shell]]
     * [[Menu]]
-    * [[Home]]
+    * [[Home page]]
     * [[Book list]]
     * [[Delete book]]
     * [[Book details]]
