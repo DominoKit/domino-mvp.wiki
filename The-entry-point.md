@@ -1,5 +1,3 @@
-## Entry point
-
 Each Domino-mvp application will have at least one Entry point class inside the main frontend module, the entry point class is like the main class in any simple Java application, we use this entry point to bootstrap and configure the application.
     
 The default generated entry point should look like the following :
