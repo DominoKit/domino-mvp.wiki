@@ -1,1 +1,0 @@
-# Asynchronous startup task
