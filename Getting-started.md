@@ -68,10 +68,13 @@ The command above will generate a maven module inside the project, the generated
         - execute `java -jar target/{appname}-backend-HEAD-SNAPSHOT-fat.jar`
         - the server port will be printed in the logs access the application on `http://localhost:[port]`
 
+This will load blank page by default, but in the browser console you will find logs telling you that the application have initialized.
+
 
 - ##### Running the API server
   **In case an api module was generated you can run it by following below instructions** :
 
     - In a separate terminal `cd {appname}-api` and from there follow the readme file inside `{appname}-api` module
+
 
     > IDEA Intellij users after importing the project into the IDE will find a pre-generated run-configurations and can just select the `Development` run-configuration and hit the run button.
