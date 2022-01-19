@@ -148,7 +148,7 @@ To add a new book, we add a button in the book list, when the button is clicked 
 - Make the `NewBookView` interface extends from `ModalView` instead of `ContentView`
 - Add the method `void edit(Book book)` to the `NewBookView` interface
 - Add the method `Book save()` to the `NewBookView` interface
-- Add the method `boolean isValid(Book book)` to the `NewBookView` interface
+- Add the method `boolean isValid()` to the `NewBookView` interface
 - Add the method `void showError(String message)` to the `NewBookView` interface
 - Remove the `welcomeMessage` method from `NewBookView` interface
 - In the `NewBookViewImpl` class remove the `welcomeMessage`.
